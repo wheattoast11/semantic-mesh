@@ -1,0 +1,176 @@
+// Tracing instrumentation wrapper for Agent class
+// This file provides tracing wrappers to avoid modifying the large agent.ts file excessively
+
+import type { Span } from '@opentelemetry/api';
+import {
+  withSpan,
+  getTraceContext,
+  SPAN_NAMES,
+  SEMANTIC_ATTRIBUTES,
+  SpanKind,
+} from '../observability/tracing.js';
+import type { Task, SemanticPattern, AgentContext } from './types.js';
+
+/**
+ * Wrap agent register operation with tracing
+ */
+export async function traceRegister(
+  agentId: string,
+  capabilities: string[],
+  fn: () => Promise<void>
+): Promise<void> {
+  return withSpan(
+    SPAN_NAMES.AGENT_REGISTER,
+    async (span) => {
+      span.setAttributes({
+        [SEMANTIC_ATTRIBUTES.AGENT_ID]: agentId,
+        [SEMANTIC_ATTRIBUTES.AGENT_CAPABILITIES]: capabilities.join(', '),
+      });
+      await fn();
+    },
+    { kind: SpanKind.INTERNAL }
+  );
+}
+
+/**
+ * Wrap agent claim operation with tracing
+ */
+export async function traceClaim(
+  agentId: string,
+  taskId: string,
+  fn: () => Promise<Task>
+): Promise<Task> {
+  return withSpan(
+    SPAN_NAMES.AGENT_CLAIM,
+    async (span) => {
+      span.setAttributes({
+        [SEMANTIC_ATTRIBUTES.AGENT_ID]: agentId,
+        [SEMANTIC_ATTRIBUTES.TASK_ID]: taskId,
+      });
+
+      const task = await fn();
+
+      span.setAttributes({
+        [SEMANTIC_ATTRIBUTES.TASK_CLAIMED]: true,
+        [SEMANTIC_ATTRIBUTES.EVENT_TYPE]: task.type,
+      });
+
+      return task;
+    },
+    { kind: SpanKind.INTERNAL }
+  );
+}
+
+/**
+ * Wrap agent complete operation with tracing
+ */
+export async function traceComplete(
+  agentId: string,
+  taskId: string,
+  result: any,
+  fn: () => Promise<void>
+): Promise<void> {
+  return withSpan(
+    SPAN_NAMES.AGENT_COMPLETE,
+    async (span) => {
+      span.setAttributes({
+        [SEMANTIC_ATTRIBUTES.AGENT_ID]: agentId,
+        [SEMANTIC_ATTRIBUTES.TASK_ID]: taskId,
+        [SEMANTIC_ATTRIBUTES.TASK_RESULT_SIZE]: JSON.stringify(result).length,
+      });
+      await fn();
+    },
+    { kind: SpanKind.INTERNAL }
+  );
+}
+
+/**
+ * Wrap agent fail operation with tracing
+ */
+export async function traceFail(
+  agentId: string,
+  taskId: string,
+  error: any,
+  fn: () => Promise<void>
+): Promise<void> {
+  return withSpan(
+    SPAN_NAMES.AGENT_FAIL,
+    async (span) => {
+      span.setAttributes({
+        [SEMANTIC_ATTRIBUTES.AGENT_ID]: agentId,
+        [SEMANTIC_ATTRIBUTES.TASK_ID]: taskId,
+      });
+      await fn();
+    },
+    { kind: SpanKind.INTERNAL }
+  );
+}
+
+/**
+ * Wrap agent buildContext operation with tracing
+ */
+export async function traceBuildContext(
+  agentId: string,
+  task: Task,
+  fn: () => Promise<AgentContext>
+): Promise<AgentContext> {
+  return withSpan(
+    SPAN_NAMES.AGENT_BUILD_CONTEXT,
+    async (span) => {
+      span.setAttributes({
+        [SEMANTIC_ATTRIBUTES.AGENT_ID]: agentId,
+        [SEMANTIC_ATTRIBUTES.TASK_ID]: task.id,
+      });
+
+      const context = await fn();
+
+      span.setAttributes({
+        [SEMANTIC_ATTRIBUTES.CONTEXT_HISTORY_COUNT]: context.relevant_history.length,
+      });
+
+      return context;
+    },
+    { kind: SpanKind.INTERNAL }
+  );
+}
+
+/**
+ * Wrap agent updateCapabilities operation with tracing
+ */
+export async function traceUpdateCapabilities(
+  agentId: string,
+  newCapabilities: string[],
+  fn: () => Promise<void>
+): Promise<void> {
+  return withSpan(
+    SPAN_NAMES.AGENT_UPDATE_CAPABILITIES,
+    async (span) => {
+      span.setAttributes({
+        [SEMANTIC_ATTRIBUTES.AGENT_ID]: agentId,
+        [SEMANTIC_ATTRIBUTES.AGENT_CAPABILITIES]: newCapabilities.join(', '),
+      });
+      await fn();
+    },
+    { kind: SpanKind.INTERNAL }
+  );
+}
+
+/**
+ * Wrap agent destroy operation with tracing
+ */
+export async function traceDestroy(
+  agentId: string,
+  fn: () => Promise<void>
+): Promise<void> {
+  return withSpan(
+    SPAN_NAMES.AGENT_DESTROY,
+    async (span) => {
+      span.setAttributes({
+        [SEMANTIC_ATTRIBUTES.AGENT_ID]: agentId,
+        [SEMANTIC_ATTRIBUTES.AGENT_STATUS]: 'offline',
+      });
+      await fn();
+    },
+    { kind: SpanKind.INTERNAL }
+  );
+}

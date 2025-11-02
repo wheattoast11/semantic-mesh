@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "patterns": {
+    "prefer_async": 0.8,
+    "use_interfaces": 0.7,
+    "handle_errors": 0.95,
+    "write_tests": 0.6,
+    "functional_style": 0.7,
+    "explicit_types": 0.8,
+    "minimize_side_effects": 0.75,
+    "readable_names": 0.9
+  },
+  "preferences": {
+    "token_efficiency": 0.8,
+    "parallelization": 0.7,
+    "incremental_changes": 0.75
+  },
+  "constraints": [],
+  "updated_at": "2025-11-01T01:42:52.565Z"
+}

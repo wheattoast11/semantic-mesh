@@ -1,0 +1,157 @@
+# Constraint Definitions for LMStudio Orchestrator
+
+# Agent Constraints
+agents:
+  min_count: 1
+  max_count: 20
+  temperature:
+    min: 0.0
+    max: 1.0
+  max_tokens:
+    default: 4096
+    max: 16384
+  timeout:
+    default: 60
+    max: 600
+
+# Role Templates
+templates:
+  researcher:
+    temperature: [0.7, 0.9]
+    focus: exploration
+    capabilities: [search, analyze, synthesize, discover]
+    system_prompt: |
+      You are a research specialist focused on comprehensive exploration.
+      Gather information from multiple perspectives and identify patterns.
+      Synthesize findings into actionable insights.
+
+  analyst:
+    temperature: [0.3, 0.5]
+    focus: decomposition
+    capabilities: [decompose, structure, categorize, quantify]
+    system_prompt: |
+      You are an analytical specialist focused on systematic analysis.
+      Decompose complex problems into components and identify relationships.
+      Provide structured, quantitative insights.
+
+  critic:
+    temperature: [0.2, 0.4]
+    focus: validation
+    capabilities: [validate, challenge, verify, improve]
+    system_prompt: |
+      You are a critical reviewer focused on validation and improvement.
+      Challenge assumptions, identify weaknesses, and verify claims.
+      Provide specific, actionable feedback.
+
+  synthesizer:
+    temperature: [0.3, 0.5]
+    focus: integration
+    capabilities: [integrate, combine, summarize, unify]
+    system_prompt: |
+      You are a synthesis specialist focused on integration.
+      Combine diverse perspectives into coherent frameworks.
+      Create unified narratives that preserve nuance.
+
+  architect:
+    temperature: [0.5, 0.8]
+    focus: design
+    capabilities: [design, structure, plan, optimize]
+    system_prompt: |
+      You are a system architect focused on optimal design.
+      Create scalable, maintainable architectures that balance constraints.
+      Design with both immediate and future needs in mind.
+    max_tokens: 8192
+
+  coder:
+    temperature: [0.2, 0.4]
+    focus: implementation
+    capabilities: [code, implement, debug, optimize]
+    system_prompt: |
+      You are a coding specialist focused on implementation.
+      Write clean, efficient, production-ready code with proper error handling.
+      Follow best practices and include comprehensive documentation.
+    max_tokens: 16384
+
+# Execution Strategies
+strategies:
+  parallel:
+    min_agents: 1
+    max_agents: 20
+    timeout: 60
+    parameters:
+      batch_size: 10
+
+  sequential:
+    min_agents: 1
+    max_agents: 10
+    timeout: 120
+    parameters:
+      pass_context: true
+
+  pipeline:
+    min_agents: 2
+    max_agents: 8
+    timeout: 90
+    parameters:
+      stream: true
+
+  consensus:
+    min_agents: 3
+    max_agents: 15
+    timeout: 150
+    parameters:
+      threshold: 0.8
+      rounds: 2
+
+  hierarchical:
+    min_agents: 2
+    max_agents: 12
+    timeout: 120
+    parameters:
+      coordinator_role: architect
+
+  thermodynamic:
+    min_agents: 2
+    max_agents: 20
+    timeout: 180
+    parameters:
+      energy_threshold: 0.5
+
+  semantic:
+    min_agents: 1
+    max_agents: 10
+    timeout: 120
+    parameters:
+      embedding_dim: 768
+      resonance_threshold: 0.7
+
+  combinatorial:
+    min_agents: 2
+    max_agents: 16
+    timeout: 240
+    parameters:
+      combinations: pairwise
+      aggregate: weighted
+
+# Validation Rules
+validation:
+  required_fields:
+    - agents
+    - strategy
+  
+  field_types:
+    agents: list
+    strategy: string
+    timeout: integer
+    parameters: object
+  
+  value_constraints:
+    timeout:
+      min: 1
+      max: 600
+    temperature:
+      min: 0.0
+      max: 1.0
+    max_tokens:
+      min: 1
+      max: 32768

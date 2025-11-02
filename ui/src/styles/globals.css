@@ -1,0 +1,192 @@
+/**
+ * Global Styles - OLED-Optimized Dark Theme
+ *
+ * Pure black (#000000) backgrounds for OLED power savings
+ * Neon accents for the "sick UI" aesthetic
+ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* OLED pure blacks */
+  --bg-primary: #000000;
+  --bg-secondary: #0a0a0a;
+  --bg-tertiary: #141414;
+
+  /* Neon accents */
+  --neon-green: #00ff88;
+  --neon-pink: #ff0088;
+  --neon-purple: #8800ff;
+  --neon-blue: #0088ff;
+  --neon-cyan: #00ffff;
+
+  /* Grays */
+  --gray-50: #fafafa;
+  --gray-100: #f4f4f5;
+  --gray-200: #e4e4e7;
+  --gray-300: #d4d4d8;
+  --gray-400: #a1a1aa;
+  --gray-500: #71717a;
+  --gray-600: #52525b;
+  --gray-700: #3f3f46;
+  --gray-800: #27272a;
+  --gray-900: #18181b;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  background: var(--bg-primary);
+  color: var(--gray-50);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code,
+pre {
+  font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Fira Code', 'Fira Mono',
+    'Roboto Mono', monospace;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gray-700);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gray-600);
+}
+
+/* Custom glow effect */
+.glow-green {
+  box-shadow: 0 0 10px var(--neon-green),
+              0 0 20px var(--neon-green),
+              0 0 30px var(--neon-green);
+}
+
+.glow-pink {
+  box-shadow: 0 0 10px var(--neon-pink),
+              0 0 20px var(--neon-pink),
+              0 0 30px var(--neon-pink);
+}
+
+.glow-purple {
+  box-shadow: 0 0 10px var(--neon-purple),
+              0 0 20px var(--neon-purple),
+              0 0 30px var(--neon-purple);
+}
+
+.glow-blue {
+  box-shadow: 0 0 10px var(--neon-blue),
+              0 0 20px var(--neon-blue),
+              0 0 30px var(--neon-blue);
+}
+
+/* Animations */
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes slide-in-from-right {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-in-right {
+  animation: slide-in-from-right 0.3s ease-out;
+}
+
+/* Glass morphism */
+.glass {
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-hover {
+  transition: all 0.3s ease;
+}
+
+.glass-hover:hover {
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Terminal font */
+.font-terminal {
+  font-family: 'SF Mono', 'Monaco', 'Inconsolata', monospace;
+  font-variant-ligatures: none;
+}
+
+/* Neon text */
+.text-neon-green {
+  color: var(--neon-green);
+  text-shadow: 0 0 5px var(--neon-green);
+}
+
+.text-neon-pink {
+  color: var(--neon-pink);
+  text-shadow: 0 0 5px var(--neon-pink);
+}
+
+.text-neon-purple {
+  color: var(--neon-purple);
+  text-shadow: 0 0 5px var(--neon-purple);
+}
+
+.text-neon-blue {
+  color: var(--neon-blue);
+  text-shadow: 0 0 5px var(--neon-blue);
+}
+
+/* Gradient backgrounds */
+.bg-gradient-mesh {
+  background: linear-gradient(135deg,
+    var(--neon-purple) 0%,
+    var(--neon-blue) 50%,
+    var(--neon-green) 100%);
+}
+
+.bg-gradient-mesh-radial {
+  background: radial-gradient(circle at center,
+    var(--neon-purple) 0%,
+    var(--bg-primary) 70%);
+}

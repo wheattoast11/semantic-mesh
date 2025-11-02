@@ -1,0 +1,60 @@
+---
+description: User prompt for Zero operation execution with code context
+schema:
+  description:
+    type: string
+    required: true
+  target:
+    type: string
+    required: true
+  focus:
+    type: array
+    required: true
+    description: Focus code chunks
+  peripheral:
+    type: array
+    required: false
+    description: Supporting code chunks
+  operation_instructions:
+    type: string
+    required: true
+---
+Request: {{description}}
+Target: {{target}}
+
+{{#if focus}}
+## Relevant Code (Focus)
+
+{{#each focus}}
+### {{this.path}}
+{{#if this.range}}
+Lines {{this.range.start}}-{{this.range.end}}
+{{/if}}
+```{{this.language}}
+{{this.content}}
+```
+
+{{/each}}
+{{/if}}
+
+{{#if peripheral}}
+## Supporting Context
+
+{{#each peripheral}}
+### {{this.path}}
+{{#if this.range}}
+Lines {{this.range.start}}-{{this.range.end}}
+{{/if}}
+```{{this.language}}
+{{#if this.brief}}
+{{this.content}}
+// ... (truncated)
+{{#else}}
+{{this.content}}
+{{/if}}
+```
+
+{{/each}}
+{{/if}}
+
+Please {{operation_instructions}}.

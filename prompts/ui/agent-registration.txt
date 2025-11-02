@@ -1,0 +1,25 @@
+---
+description: User-facing message for agent registration
+schema:
+  agent_id:
+    type: string
+    required: true
+  capabilities:
+    type: array
+    required: true
+  room_id:
+    type: string
+    required: false
+---
+Agent {{agent_id}} registered successfully.
+
+Capabilities:
+{{#each capabilities}}
+- {{this}}
+{{/each}}
+
+{{#if room_id}}
+Room: {{room_id}}
+{{/if}}
+
+The agent is now active and listening for matching tasks.

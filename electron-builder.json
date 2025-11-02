@@ -1,0 +1,74 @@
+{
+  "appId": "com.terminals.zero",
+  "productName": "Zero",
+  "nodeGypRebuild": false,
+  "npmRebuild": false,
+  "directories": {
+    "output": "dist-electron",
+    "buildResources": "build"
+  },
+  "files": [
+    "electron/**/*",
+    "dist/**/*",
+    "ui/dist/**/*",
+    "bin/**/*",
+    "node_modules/**/*",
+    "!node_modules/@img/**",
+    "!node_modules/@emnapi/**",
+    "!node_modules/sharp/**",
+    "!node_modules/png2icons/**",
+    "!node_modules/jimp/**",
+    "!node_modules/pngjs/**",
+    "!node_modules/icns/**"
+  ],
+  "mac": {
+    "category": "public.app-category.developer-tools",
+    "icon": "electron/icons/icon.png",
+    "target": [
+      {
+        "target": "dmg",
+        "arch": [
+          "x64",
+          "arm64"
+        ]
+      }
+    ],
+    "hardenedRuntime": true,
+    "gatekeeperAssess": false,
+    "entitlements": "build/entitlements.mac.plist",
+    "entitlementsInherit": "build/entitlements.mac.plist",
+    "type": "distribution",
+    "minimumSystemVersion": "10.15.0",
+    "artifactName": "Zero-${version}-${arch}.${ext}"
+  },
+  "dmg": {
+    "title": "Zero ${version}",
+    "icon": "electron/icons/icon.png",
+    "iconSize": 128,
+    "background": "build/dmg-background.png",
+    "window": {
+      "width": 540,
+      "height": 460
+    },
+    "contents": [
+      {
+        "x": 122,
+        "y": 280,
+        "type": "file"
+      },
+      {
+        "x": 380,
+        "y": 280,
+        "type": "link",
+        "path": "/Applications"
+      }
+    ],
+    "format": "UDZO"
+  },
+  "win": {
+    "icon": "electron/icons/icon.ico"
+  },
+  "linux": {
+    "icon": "electron/icons"
+  }
+}

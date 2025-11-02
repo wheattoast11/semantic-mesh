@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="128" height="128" viewBox="0 0 128 128"
+     xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <rect width="128" height="128" fill="#0a0a0a" />
+  <defs>
+      <radialGradient id="convergenceGradient" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" style="stop-color:#00d4ff;stop-opacity:1" />
+        <stop offset="50%" style="stop-color:#ffffff;stop-opacity:0.8" />
+        <stop offset="100%" style="stop-color:#ffffff;stop-opacity:0.3" />
+      </radialGradient>
+
+      <radialGradient id="shimmerGradient" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" style="stop-color:#00d4ff;stop-opacity:1">
+          <animate attributeName="stop-opacity" values="1;0.5;1" dur="3s" repeatCount="indefinite" />
+        </stop>
+        <stop offset="100%" style="stop-color:#ffffff;stop-opacity:0.2" />
+      </radialGradient>
+    </defs>
+  <g id="zero-sigil">
+    
+    <circle
+      cx="64"
+      cy="64"
+      r="53.76"
+      fill="none"
+      stroke="url(#convergenceGradient)"
+      stroke-width="1"
+      opacity="0.6"
+    />
+  
+    
+      <line
+        x1="64"
+        y1="43.519999999999996"
+        x2="64"
+        y2="10.240000000000002"
+        stroke="url(#convergenceGradient)"
+        stroke-width="0.8"
+        opacity="0.7"
+      />
+    
+    
+      <line
+        x1="78.4815468787005"
+        y1="49.51845312129951"
+        x2="102.01406055658879"
+        y2="25.985939443411212"
+        stroke="url(#convergenceGradient)"
+        stroke-width="0.8"
+        opacity="0.7"
+      />
+    
+    
+      <line
+        x1="84.48"
+        y1="64"
+        x2="117.75999999999999"
+        y2="64"
+        stroke="url(#convergenceGradient)"
+        stroke-width="0.8"
+        opacity="0.7"
+      />
+    
+    
+      <line
+        x1="78.4815468787005"
+        y1="78.4815468787005"
+        x2="102.01406055658879"
+        y2="102.01406055658879"
+        stroke="url(#convergenceGradient)"
+        stroke-width="0.8"
+        opacity="0.7"
+      />
+    
+    
+      <line
+        x1="64"
+        y1="84.48"
+        x2="64"
+        y2="117.75999999999999"
+        stroke="url(#convergenceGradient)"
+        stroke-width="0.8"
+        opacity="0.7"
+      />
+    
+    
+      <line
+        x1="49.51845312129951"
+        y1="78.4815468787005"
+        x2="25.985939443411212"
+        y2="102.01406055658879"
+        stroke="url(#convergenceGradient)"
+        stroke-width="0.8"
+        opacity="0.7"
+      />
+    
+    
+      <line
+        x1="43.519999999999996"
+        y1="64"
+        x2="10.240000000000002"
+        y2="64"
+        stroke="url(#convergenceGradient)"
+        stroke-width="0.8"
+        opacity="0.7"
+      />
+    
+    
+      <line
+        x1="49.5184531212995"
+        y1="49.51845312129951"
+        x2="25.985939443411198"
+        y2="25.985939443411212"
+        stroke="url(#convergenceGradient)"
+        stroke-width="0.8"
+        opacity="0.7"
+      />
+    
+    
+        <circle
+          cx="64"
+          cy="10.240000000000002"
+          r="3.84"
+          fill="url(#convergenceGradient)"
+          opacity="0.8"
+        />
+      
+    
+        <circle
+          cx="102.01406055658879"
+          cy="25.985939443411212"
+          r="3.84"
+          fill="url(#convergenceGradient)"
+          opacity="0.8"
+        />
+      
+    
+        <circle
+          cx="117.75999999999999"
+          cy="64"
+          r="3.84"
+          fill="url(#convergenceGradient)"
+          opacity="0.8"
+        />
+      
+    
+        <circle
+          cx="102.01406055658879"
+          cy="102.01406055658879"
+          r="3.84"
+          fill="url(#convergenceGradient)"
+          opacity="0.8"
+        />
+      
+    
+        <circle
+          cx="64"
+          cy="117.75999999999999"
+          r="3.84"
+          fill="url(#convergenceGradient)"
+          opacity="0.8"
+        />
+      
+    
+        <circle
+          cx="25.985939443411212"
+          cy="102.01406055658879"
+          r="3.84"
+          fill="url(#convergenceGradient)"
+          opacity="0.8"
+        />
+      
+    
+        <circle
+          cx="10.240000000000002"
+          cy="64"
+          r="3.84"
+          fill="url(#convergenceGradient)"
+          opacity="0.8"
+        />
+      
+    
+        <circle
+          cx="25.985939443411198"
+          cy="25.985939443411212"
+          r="3.84"
+          fill="url(#convergenceGradient)"
+          opacity="0.8"
+        />
+      
+    
+    <circle
+      cx="64"
+      cy="64"
+      r="15.36"
+      fill="none"
+      stroke="#00d4ff"
+      stroke-width="1.2"
+    />
+  
+    
+    <circle
+      cx="64"
+      cy="64"
+      r="6.144"
+      fill="url(#shimmerGradient)"
+    />
+  
+  </g>
+</svg>

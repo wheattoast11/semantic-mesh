@@ -1,0 +1,88 @@
+// Tracing instrumentation for embedding providers
+import {
+  withSpan,
+  SPAN_NAMES,
+  SEMANTIC_ATTRIBUTES,
+  SpanKind,
+} from '../observability/tracing.js';
+
+/**
+ * Wrap embedding generation with tracing
+ */
+export async function traceEmbed(
+  text: string,
+  modelName: string,
+  dimensions: number,
+  cacheHit: boolean,
+  fn: () => Promise<number[]>
+): Promise<number[]> {
+  return withSpan(
+    SPAN_NAMES.EMBEDDING_GENERATE,
+    async (span) => {
+      span.setAttributes({
+        [SEMANTIC_ATTRIBUTES.EMBEDDING_MODEL]: modelName,
+        [SEMANTIC_ATTRIBUTES.EMBEDDING_DIMENSIONS]: dimensions,
+        [SEMANTIC_ATTRIBUTES.EMBEDDING_TEXT_LENGTH]: text.length,
+        [SEMANTIC_ATTRIBUTES.EMBEDDING_CACHE_HIT]: cacheHit,
+      });
+
+      const embedding = await fn();
+      return embedding;
+    },
+    { kind: SpanKind.INTERNAL }
+  );
+}
+
+/**
+ * Wrap batch embedding generation with tracing
+ */
+export async function traceEmbedBatch(
+  texts: string[],
+  modelName: string,
+  dimensions: number,
+  cacheHits: number,
+  fn: () => Promise<number[][]>
+): Promise<number[][]> {
+  return withSpan(
+    SPAN_NAMES.EMBEDDING_GENERATE_BATCH,
+    async (span) => {
+      const totalLength = texts.reduce((sum, t) => sum + t.length, 0);
+
+      span.setAttributes({
+        [SEMANTIC_ATTRIBUTES.EMBEDDING_MODEL]: modelName,
+        [SEMANTIC_ATTRIBUTES.EMBEDDING_DIMENSIONS]: dimensions,
+        [SEMANTIC_ATTRIBUTES.EMBEDDING_TEXT_LENGTH]: totalLength,
+        [SEMANTIC_ATTRIBUTES.EMBEDDING_CACHE_HIT]: cacheHits > 0,
+        'embedding.batch_size': texts.length,
+        'embedding.cache_hits': cacheHits,
+        'embedding.cache_misses': texts.length - cacheHits,
+      });
+
+      const embeddings = await fn();
+      return embeddings;
+    },
+    { kind: SpanKind.INTERNAL }
+  );
+}
+
+/**
+ * Wrap embedding initialization with tracing
+ */
+export async function traceEmbeddingInit(
+  modelName: string,
+  dimensions: number,
+  fn: () => Promise<void>
+): Promise<void> {
+  return withSpan(
+    SPAN_NAMES.EMBEDDING_INIT,
+    async (span) => {
+      span.setAttributes({
+        [SEMANTIC_ATTRIBUTES.EMBEDDING_MODEL]: modelName,
+        [SEMANTIC_ATTRIBUTES.EMBEDDING_DIMENSIONS]: dimensions,
+      });
+
+      await fn();
+    },
+    { kind: SpanKind.INTERNAL }
+  );
+}

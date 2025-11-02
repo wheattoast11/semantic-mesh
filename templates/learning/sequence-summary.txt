@@ -1,0 +1,22 @@
+---
+description: Complete operation sequence summary training prompt
+schema:
+  operation_chain:
+    type: array
+    required: true
+    description: Array of operation names
+  success_rate:
+    type: number
+    required: true
+    description: Success rate as decimal
+  semantic_cohesion:
+    type: number
+    required: true
+    description: Semantic cohesion score
+---
+This is a complete successful operation sequence.
+Success rate: {{success_rate_percent}}%
+Semantic cohesion: {{semantic_cohesion}}
+Operation chain: {{operation_chain_formatted}}
+
+Learn from this sequence to improve future task decomposition and coordination.

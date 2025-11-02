@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Install Zero - The Semantic Agent Runtime</title>
+  <meta name="description" content="Install Zero, the temporal semantic hypergraph substrate for multi-agent coordination">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Xterm.js for terminal -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/xterm@5.3.0/css/xterm.css" />
+  <script src="https://cdn.jsdelivr.net/npm/xterm@5.3.0/lib/xterm.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xterm-addon-fit@0.8.0/lib/xterm-addon-fit.js"></script>
+
+  <!-- Custom styles -->
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap');
+
+    * {
+      font-family: 'Inter', sans-serif;
+    }
+
+    code, pre, .terminal {
+      font-family: 'Fira Code', monospace;
+    }
+
+    body {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      animation: gradientShift 15s ease infinite;
+      background-size: 200% 200%;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .glass {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      transition: all 0.3s ease;
+      box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+    }
+
+    .platform-btn {
+      transition: all 0.2s ease;
+      opacity: 0.7;
+    }
+
+    .platform-btn:hover {
+      opacity: 1;
+      transform: scale(1.05);
+    }
+
+    .platform-btn.active {
+      opacity: 1;
+      background: rgba(102, 126, 234, 0.2);
+      border-color: rgba(102, 126, 234, 0.5);
+    }
+
+    .stat-card {
+      transition: transform 0.2s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-5px);
+    }
+
+    #terminal-container {
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    .terminal-header {
+      background: rgba(0, 0, 0, 0.2);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .terminal-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+
+    .pulse {
+      animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    .fade-in {
+      animation: fadeIn 0.6s ease-in;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .command-box {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.2s ease;
+    }
+
+    .command-box:hover {
+      background: rgba(0, 0, 0, 0.4);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .copy-btn {
+      transition: all 0.2s ease;
+    }
+
+    .copy-btn:active {
+      transform: scale(0.95);
+    }
+  </style>
+</head>
+<body class="text-white">
+
+  <!-- Main Container -->
+  <div class="container mx-auto px-4 py-8 max-w-6xl">
+
+    <!-- Header -->
+    <div class="text-center mb-12 fade-in">
+      <div class="flex items-center justify-center gap-3 mb-4">
+        <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="24" cy="24" r="22" stroke="white" stroke-width="2" opacity="0.8"/>
+          <circle cx="24" cy="24" r="16" stroke="white" stroke-width="2" opacity="0.6"/>
+          <circle cx="24" cy="24" r="10" stroke="white" stroke-width="2" opacity="0.4"/>
+          <circle cx="24" cy="24" r="4" fill="white"/>
+        </svg>
+        <h1 class="text-5xl font-bold">Zero</h1>
+      </div>
+      <p class="text-xl opacity-90 mb-2">The Semantic Agent Runtime</p>
+      <p class="text-sm opacity-70">Temporal semantic hypergraph substrate for multi-agent coordination</p>
+    </div>
+
+    <!-- Main Install Section -->
+    <div class="glass rounded-2xl p-8 mb-8 fade-in" style="animation-delay: 0.1s">
+
+      <!-- Platform Detection Display -->
+      <div class="text-center mb-6">
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-black bg-opacity-20 mb-4">
+          <div class="w-2 h-2 bg-green-400 rounded-full pulse"></div>
+          <span class="text-sm" id="detected-platform">Detecting your platform...</span>
+        </div>
+      </div>
+
+      <!-- Primary Install Button -->
+      <div class="text-center mb-8">
+        <button id="install-btn" class="btn-primary text-white font-semibold text-lg px-12 py-4 rounded-full inline-flex items-center gap-3 disabled:opacity-50 disabled:cursor-not-allowed">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span id="install-btn-text">Install Zero</span>
+        </button>
+      </div>
+
+      <!-- One-line Install Command -->
+      <div class="mb-8">
+        <div class="text-center text-sm opacity-70 mb-3">Or install via command line:</div>
+        <div class="command-box">
+          <span class="text-green-400">$</span>
+          <code class="flex-1 text-sm" id="install-command">curl -fsSL https://terminals.tech/install.sh | sh</code>
+          <button id="copy-btn" class="copy-btn px-4 py-2 rounded bg-white bg-opacity-10 hover:bg-opacity-20 text-sm">
+            Copy
+          </button>
+        </div>
+      </div>
+
+      <!-- Platform Selector -->
+      <div class="border-t border-white border-opacity-20 pt-6">
+        <div class="text-center text-sm opacity-70 mb-4">Download for other platforms:</div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+
+          <button class="platform-btn glass rounded-lg p-4 text-center" data-platform="macos-arm64">
+            <div class="text-3xl mb-2"></div>
+            <div class="text-sm font-medium">macOS</div>
+            <div class="text-xs opacity-70">Apple Silicon</div>
+          </button>
+
+          <button class="platform-btn glass rounded-lg p-4 text-center" data-platform="macos-x64">
+            <div class="text-3xl mb-2"></div>
+            <div class="text-sm font-medium">macOS</div>
+            <div class="text-xs opacity-70">Intel</div>
+          </button>
+
+          <button class="platform-btn glass rounded-lg p-4 text-center" data-platform="windows-x64">
+            <div class="text-3xl mb-2">🪟</div>
+            <div class="text-sm font-medium">Windows</div>
+            <div class="text-xs opacity-70">x64</div>
+          </button>
+
+          <button class="platform-btn glass rounded-lg p-4 text-center" data-platform="linux-x64">
+            <div class="text-3xl mb-2">🐧</div>
+            <div class="text-sm font-medium">Linux</div>
+            <div class="text-xs opacity-70">x64</div>
+          </button>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Terminal Demo -->
+    <div class="glass rounded-2xl p-6 mb-8 fade-in" style="animation-delay: 0.2s">
+      <h2 class="text-xl font-semibold mb-4 flex items-center gap-2">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="4 17 10 11 4 5"></polyline>
+          <line x1="12" y1="19" x2="20" y2="19"></line>
+        </svg>
+        Installation Preview
+      </h2>
+
+      <div id="terminal-container">
+        <div class="terminal-header">
+          <div class="terminal-dot bg-red-500"></div>
+          <div class="terminal-dot bg-yellow-500"></div>
+          <div class="terminal-dot bg-green-500"></div>
+          <span class="text-xs opacity-70 ml-2">terminal</span>
+        </div>
+        <div id="terminal"></div>
+      </div>
+
+      <button id="replay-btn" class="mt-4 px-4 py-2 rounded bg-white bg-opacity-10 hover:bg-opacity-20 text-sm transition">
+        Replay Animation
+      </button>
+    </div>
+
+    <!-- Stats Dashboard -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8 fade-in" style="animation-delay: 0.3s">
+
+      <div class="stat-card glass rounded-xl p-6 text-center">
+        <div class="text-3xl font-bold mb-1" id="stat-downloads">-</div>
+        <div class="text-sm opacity-70">Total Downloads</div>
+      </div>
+
+      <div class="stat-card glass rounded-xl p-6 text-center">
+        <div class="text-3xl font-bold mb-1" id="stat-active">-</div>
+        <div class="text-sm opacity-70">Active Users (24h)</div>
+      </div>
+
+      <div class="stat-card glass rounded-xl p-6 text-center">
+        <div class="text-3xl font-bold mb-1" id="stat-version">-</div>
+        <div class="text-sm opacity-70">Latest Version</div>
+      </div>
+
+      <div class="stat-card glass rounded-xl p-6 text-center">
+        <div class="text-3xl font-bold mb-1 flex items-center justify-center gap-2">
+          <div class="w-3 h-3 bg-green-400 rounded-full pulse"></div>
+          <span id="stat-uptime">-</span>
+        </div>
+        <div class="text-sm opacity-70">System Uptime</div>
+      </div>
+
+    </div>
+
+    <!-- Features -->
+    <div class="glass rounded-2xl p-8 mb-8 fade-in" style="animation-delay: 0.4s">
+      <h2 class="text-2xl font-semibold mb-6 text-center">What's Inside</h2>
+
+      <div class="grid md:grid-cols-3 gap-6">
+
+        <div class="text-center">
+          <div class="text-4xl mb-3">🕸️</div>
+          <h3 class="font-semibold mb-2">Semantic Mesh</h3>
+          <p class="text-sm opacity-70">Tasks find agents via vector similarity, not hardcoded routing</p>
+        </div>
+
+        <div class="text-center">
+          <div class="text-4xl mb-3">⚡</div>
+          <h3 class="font-semibold mb-2">Real-time Coordination</h3>
+          <p class="text-sm opacity-70">Reactive subscriptions with PostgreSQL live queries</p>
+        </div>
+
+        <div class="text-center">
+          <div class="text-4xl mb-3">🔒</div>
+          <h3 class="font-semibold mb-2">ACID Guarantees</h3>
+          <p class="text-sm opacity-70">Atomic task claiming, full audit trail, time-travel queries</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="text-center opacity-70 text-sm">
+      <p class="mb-2">Built with PGlite, pgvector, and @huggingface/transformers</p>
+      <div class="flex items-center justify-center gap-4">
+        <a href="https://github.com/terminals-tech/semantic-mesh" class="hover:opacity-100 transition">GitHub</a>
+        <span>•</span>
+        <a href="https://terminals.tech/docs" class="hover:opacity-100 transition">Documentation</a>
+        <span>•</span>
+        <a href="https://terminals.tech" class="hover:opacity-100 transition">terminals.tech</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="detect.js"></script>
+  <script src="terminal-animation.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>

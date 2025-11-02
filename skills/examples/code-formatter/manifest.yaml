@@ -1,0 +1,27 @@
+id: code-formatter
+name: Code Formatter
+version: 1.0.0
+author: semantic-mesh
+description: Formats code in multiple languages with configurable styles
+
+capabilities:
+  - code_formatting
+  - syntax_validation
+
+type: executable
+entry: ./handler.ts
+runtime: node
+sandbox: isolated
+
+permissions:
+  filesystem:
+    - read
+    - write
+  network: []
+  envVars:
+    - NODE_ENV
+
+config:
+  defaultLanguage: typescript
+  maxFileSize: 1048576  # 1MB
+  indentSize: 2

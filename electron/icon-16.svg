@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="16" height="16" viewBox="0 0 16 16"
+     xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <rect width="16" height="16" fill="#0a0a0a" />
+  
+  <g id="zero-sigil">
+    
+    <circle
+      cx="8"
+      cy="8"
+      r="6.72"
+      fill="none"
+      stroke="#ffffff"
+      stroke-width="1"
+      opacity="0.6"
+    />
+  
+    
+      <line
+        x1="8"
+        y1="5.4399999999999995"
+        x2="8"
+        y2="1.2800000000000002"
+        stroke="#ffffff"
+        stroke-width="0.8"
+        opacity="0.7"
+      />
+    
+    
+      <line
+        x1="10.56"
+        y1="8"
+        x2="14.719999999999999"
+        y2="8"
+        stroke="#ffffff"
+        stroke-width="0.8"
+        opacity="0.7"
+      />
+    
+    
+      <line
+        x1="8"
+        y1="10.56"
+        x2="8"
+        y2="14.719999999999999"
+        stroke="#ffffff"
+        stroke-width="0.8"
+        opacity="0.7"
+      />
+    
+    
+      <line
+        x1="5.4399999999999995"
+        y1="8"
+        x2="1.2800000000000002"
+        y2="8"
+        stroke="#ffffff"
+        stroke-width="0.8"
+        opacity="0.7"
+      />
+    
+    
+    <circle
+      cx="8"
+      cy="8"
+      r="1.92"
+      fill="none"
+      stroke="#ffffff"
+      stroke-width="1.2"
+    />
+  
+    
+    <circle
+      cx="8"
+      cy="8"
+      r="0.768"
+      fill="#00d4ff"
+    />
+  
+  </g>
+</svg>

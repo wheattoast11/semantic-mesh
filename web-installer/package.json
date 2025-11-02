@@ -1,0 +1,19 @@
+{
+  "name": "@terminals-tech/web-installer",
+  "version": "1.0.0",
+  "description": "Web installer for Zero agent platform",
+  "type": "module",
+  "scripts": {
+    "dev": "node src/server.js",
+    "build": "echo 'No build needed - static files'",
+    "start": "NODE_ENV=production node src/server.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "cors": "^2.8.5",
+    "@electric-sql/pglite": "^0.2.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.5"
+  }
+}

@@ -1,0 +1,36 @@
+---
+description: Analyzes code for quality, patterns, and potential issues
+schema:
+  code:
+    type: string
+    required: true
+  language:
+    type: string
+    required: true
+  focus_areas:
+    type: array
+    required: false
+    description: Specific areas to analyze (security, performance, style, etc.)
+---
+Analyze the following {{language}} code:
+
+```{{language}}
+{{code}}
+```
+
+{{#if focus_areas}}
+Focus on these areas:
+{{#each focus_areas}}
+- {{this}}
+{{/each}}
+{{else}}
+Provide a comprehensive analysis including:
+- Code quality and readability
+- Potential bugs or issues
+- Performance considerations
+- Security vulnerabilities
+- Best practice adherence
+- Suggested improvements
+{{/if}}
+
+Format your response as structured analysis with clear recommendations.

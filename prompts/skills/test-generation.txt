@@ -1,0 +1,40 @@
+---
+description: Generates test cases for code
+schema:
+  code:
+    type: string
+    required: true
+  language:
+    type: string
+    required: true
+  test_framework:
+    type: string
+    required: false
+    description: Testing framework to use (jest, pytest, etc.)
+  coverage_target:
+    type: number
+    required: false
+    description: Target code coverage percentage
+---
+Generate comprehensive test cases for the following {{language}} code:
+
+```{{language}}
+{{code}}
+```
+
+{{#if test_framework}}
+Use {{test_framework}} testing framework.
+{{/if}}
+
+{{#if coverage_target}}
+Target coverage: {{coverage_target}}%
+{{/if}}
+
+Include tests for:
+1. Happy path scenarios
+2. Edge cases and boundary conditions
+3. Error handling
+4. Input validation
+5. Integration points
+
+Provide complete, runnable test code with clear assertions.

@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="64" height="64" viewBox="0 0 64 64"
+     xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <rect width="64" height="64" fill="#0a0a0a" />
+  
+  <g id="zero-sigil">
+    
+    <circle
+      cx="32"
+      cy="32"
+      r="26.88"
+      fill="none"
+      stroke="#ffffff"
+      stroke-width="1"
+      opacity="0.6"
+    />
+  
+    
+      <line
+        x1="32"
+        y1="21.759999999999998"
+        x2="32"
+        y2="5.120000000000001"
+        stroke="#ffffff"
+        stroke-width="0.8"
+        opacity="0.7"
+      />
+    
+    
+      <line
+        x1="39.24077343935025"
+        y1="24.759226560649754"
+        x2="51.007030278294394"
+        y2="12.992969721705606"
+        stroke="#ffffff"
+        stroke-width="0.8"
+        opacity="0.7"
+      />
+    
+    
+      <line
+        x1="42.24"
+        y1="32"
+        x2="58.879999999999995"
+        y2="32"
+        stroke="#ffffff"
+        stroke-width="0.8"
+        opacity="0.7"
+      />
+    
+    
+      <line
+        x1="39.24077343935025"
+        y1="39.24077343935025"
+        x2="51.007030278294394"
+        y2="51.007030278294394"
+        stroke="#ffffff"
+        stroke-width="0.8"
+        opacity="0.7"
+      />
+    
+    
+      <line
+        x1="32"
+        y1="42.24"
+        x2="32"
+        y2="58.879999999999995"
+        stroke="#ffffff"
+        stroke-width="0.8"
+        opacity="0.7"
+      />
+    
+    
+      <line
+        x1="24.759226560649754"
+        y1="39.24077343935025"
+        x2="12.992969721705606"
+        y2="51.007030278294394"
+        stroke="#ffffff"
+        stroke-width="0.8"
+        opacity="0.7"
+      />
+    
+    
+      <line
+        x1="21.759999999999998"
+        y1="32"
+        x2="5.120000000000001"
+        y2="32"
+        stroke="#ffffff"
+        stroke-width="0.8"
+        opacity="0.7"
+      />
+    
+    
+      <line
+        x1="24.75922656064975"
+        y1="24.759226560649754"
+        x2="12.992969721705599"
+        y2="12.992969721705606"
+        stroke="#ffffff"
+        stroke-width="0.8"
+        opacity="0.7"
+      />
+    
+    
+    <circle
+      cx="32"
+      cy="32"
+      r="7.68"
+      fill="none"
+      stroke="#ffffff"
+      stroke-width="1.2"
+    />
+  
+    
+    <circle
+      cx="32"
+      cy="32"
+      r="3.072"
+      fill="#00d4ff"
+    />
+  
+  </g>
+</svg>

@@ -1,0 +1,21 @@
+#!/usr/bin/env node
+
+/**
+ * Zero - Autonomous Coding Assistant CLI
+ *
+ * The magical interface to zero's semantic field
+ *
+ * Progressive Disclosure:
+ * - Default:      Compact output (level 0)
+ * - --thinking:   Show reasoning (level 1)
+ * - --verbose:    Full metrics (level 2)
+ * - --debug:      System internals (level 3)
+ * - Ctrl+O:       Toggle thinking mode on/off
+ */
+
+import('../dist/cli/zero-cli.js')
+  .then(({ main }) => main())
+  .catch((error) => {
+    console.error('Fatal error:', error.message);
+    process.exit(1);
+  });

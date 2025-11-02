@@ -1,0 +1,38 @@
+---
+description: Matches agents to tasks using semantic similarity
+schema:
+  task_description:
+    type: string
+    required: true
+  agent_capabilities:
+    type: array
+    required: true
+    description: List of agents with their capabilities
+  threshold:
+    type: number
+    required: false
+    description: Minimum similarity threshold
+---
+Match the following task to the most suitable agent:
+
+Task: {{task_description}}
+
+Available Agents:
+{{#each agent_capabilities}}
+Agent {{this.id}}:
+  Capabilities: {{this.capabilities_description}}
+  Status: {{this.status}}
+  {{#if this.workload}}
+  Current workload: {{this.workload.in_progress}}/{{this.workload.capacity}}
+  {{/if}}
+{{/each}}
+
+{{#if threshold}}
+Minimum similarity threshold: {{threshold}}
+{{/if}}
+
+Select the agent whose capabilities best match the task requirements. Consider:
+1. Semantic similarity between task and capabilities
+2. Agent availability and current workload
+3. Historical performance on similar tasks
+4. Specialization vs. generalization trade-off

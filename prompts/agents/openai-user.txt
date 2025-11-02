@@ -1,0 +1,22 @@
+---
+description: User prompt for OpenAI GPT agent task execution
+schema:
+  task:
+    type: object
+    required: true
+    description: The task to execute
+  relevant_history:
+    type: array
+    required: true
+    description: Relevant historical task completions
+---
+Task: {{task_payload}}
+
+{{#if relevant_history}}
+Relevant history (similar past completions):
+{{#each relevant_history}}
+- {{this.payload}}
+{{/each}}
+{{/if}}
+
+Provide a complete solution to this task.

@@ -1,0 +1,43 @@
+---
+description: Formats approval request for human-in-the-loop workflows
+schema:
+  task:
+    type: object
+    required: true
+  agent_id:
+    type: string
+    required: true
+  reason:
+    type: string
+    required: true
+  sensitivity:
+    type: string
+    required: true
+    description: low, medium, high, or critical
+  estimated_impact:
+    type: string
+    required: false
+  reversible:
+    type: boolean
+    required: false
+---
+APPROVAL REQUEST
+
+Agent: {{agent_id}}
+Sensitivity Level: {{sensitivity}}
+{{#if reversible}}
+Reversible: {{reversible}}
+{{/if}}
+
+Task Details:
+{{task.payload}}
+
+Reason for Approval:
+{{reason}}
+
+{{#if estimated_impact}}
+Estimated Impact:
+{{estimated_impact}}
+{{/if}}
+
+Please review and approve or deny this operation.

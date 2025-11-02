@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zero Sigil - Visual Motif Demo</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0a0a0a;
+      color: #ffffff;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    h1 {
+      font-size: 3em;
+      font-weight: 300;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, #00d4ff, #ffffff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      font-size: 1.2em;
+      color: #888;
+      margin-bottom: 30px;
+    }
+
+    .hero-sigil {
+      margin: 40px 0;
+    }
+
+    .section {
+      margin-bottom: 80px;
+    }
+
+    .section-title {
+      font-size: 2em;
+      font-weight: 300;
+      margin-bottom: 30px;
+      color: #00d4ff;
+      border-bottom: 1px solid #333;
+      padding-bottom: 10px;
+    }
+
+    .icon-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+      margin-bottom: 40px;
+    }
+
+    .icon-item {
+      background: #1a1a1a;
+      border: 1px solid #333;
+      border-radius: 8px;
+      padding: 30px;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .icon-item:hover {
+      border-color: #00d4ff;
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0, 212, 255, 0.2);
+    }
+
+    .icon-item img {
+      width: 100%;
+      height: auto;
+      margin-bottom: 15px;
+    }
+
+    .icon-label {
+      font-size: 0.9em;
+      color: #888;
+    }
+
+    .ascii-section {
+      background: #1a1a1a;
+      border: 1px solid #333;
+      border-radius: 8px;
+      padding: 30px;
+      margin-bottom: 40px;
+    }
+
+    .ascii-display {
+      font-family: 'Courier New', monospace;
+      font-size: 2em;
+      line-height: 1.2;
+      color: #00d4ff;
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    .ascii-small {
+      font-size: 3em;
+    }
+
+    .ascii-medium {
+      font-size: 2em;
+    }
+
+    .ascii-large {
+      font-size: 1.5em;
+    }
+
+    .color-palette {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .color-swatch {
+      flex: 1;
+      min-width: 150px;
+      background: #1a1a1a;
+      border: 1px solid #333;
+      border-radius: 8px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .color-box {
+      width: 100%;
+      height: 100px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+
+    .color-label {
+      font-size: 0.9em;
+      color: #888;
+      margin-bottom: 5px;
+    }
+
+    .color-value {
+      font-family: 'Courier New', monospace;
+      font-size: 0.9em;
+      color: #00d4ff;
+    }
+
+    .concept-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .concept-card {
+      background: #1a1a1a;
+      border: 1px solid #333;
+      border-radius: 8px;
+      padding: 25px;
+    }
+
+    .concept-title {
+      font-size: 1.3em;
+      color: #00d4ff;
+      margin-bottom: 10px;
+    }
+
+    .concept-desc {
+      color: #aaa;
+      line-height: 1.6;
+    }
+
+    code {
+      background: #0a0a0a;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-family: 'Courier New', monospace;
+      color: #00d4ff;
+    }
+
+    @keyframes shimmer {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    .animated-sigil {
+      animation: shimmer 3s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="hero-sigil">
+        <img src="icon.svg" alt="Zero Sigil" style="width: 200px; height: 200px;">
+      </div>
+      <h1>Zero Sigil</h1>
+      <p class="subtitle">Convergent Radial Visual Motif for Multi-Agent Coordination</p>
+    </header>
+
+    <section class="section">
+      <h2 class="section-title">Icon Sizes</h2>
+      <div class="icon-grid">
+        <div class="icon-item">
+          <img src="icon-16.svg" alt="16x16">
+          <div class="icon-label">16×16 pixels</div>
+        </div>
+        <div class="icon-item">
+          <img src="icon-32.svg" alt="32x32">
+          <div class="icon-label">32×32 pixels</div>
+        </div>
+        <div class="icon-item">
+          <img src="icon-64.svg" alt="64x64">
+          <div class="icon-label">64×64 pixels</div>
+        </div>
+        <div class="icon-item">
+          <img src="icon-128.svg" alt="128x128" class="animated-sigil">
+          <div class="icon-label">128×128 pixels</div>
+        </div>
+        <div class="icon-item">
+          <img src="icon-256.svg" alt="256x256">
+          <div class="icon-label">256×256 pixels</div>
+        </div>
+        <div class="icon-item">
+          <img src="icon-512.svg" alt="512x512">
+          <div class="icon-label">512×512 pixels</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">ASCII Representations</h2>
+      <div class="ascii-section">
+        <div class="ascii-display ascii-small">⦿</div>
+        <div class="icon-label">Small (inline, icons)</div>
+      </div>
+      <div class="ascii-section">
+        <pre class="ascii-display ascii-medium">  ╲│╱
+  ─⦿─
+  ╱│╲</pre>
+        <div class="icon-label">Medium (headers, banners)</div>
+      </div>
+      <div class="ascii-section">
+        <pre class="ascii-display ascii-large">    ╲ │ ╱
+     ╲│╱
+  ─── ⦿ ───
+     ╱│╲
+    ╱ │ ╲</pre>
+        <div class="icon-label">Large (splash screens)</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Color Palette</h2>
+      <div class="color-palette">
+        <div class="color-swatch">
+          <div class="color-box" style="background: #0a0a0a;"></div>
+          <div class="color-label">Background</div>
+          <div class="color-value">#0a0a0a</div>
+        </div>
+        <div class="color-swatch">
+          <div class="color-box" style="background: #ffffff;"></div>
+          <div class="color-label">Foreground</div>
+          <div class="color-value">#ffffff</div>
+        </div>
+        <div class="color-swatch">
+          <div class="color-box" style="background: #00d4ff;"></div>
+          <div class="color-label">Accent</div>
+          <div class="color-value">#00d4ff</div>
+        </div>
+        <div class="color-swatch">
+          <div class="color-box" style="background: linear-gradient(135deg, #00d4ff, #ffffff);"></div>
+          <div class="color-label">Gradient</div>
+          <div class="color-value">#00d4ff → #fff</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Conceptual Meaning</h2>
+      <div class="concept-grid">
+        <div class="concept-card">
+          <div class="concept-title">⦿ Center Dot</div>
+          <div class="concept-desc">
+            Zero convergence point. The ground state where all semantic pathways converge.
+            Represents the portal into semantic space and maximal information density.
+          </div>
+        </div>
+        <div class="concept-card">
+          <div class="concept-title">Radial Rays</div>
+          <div class="concept-desc">
+            Semantic pathways and vector dimensions. Information flows from outer (diverse agents)
+            to inner (coordinated state). Causal links in event hierarchy.
+          </div>
+        </div>
+        <div class="concept-card">
+          <div class="concept-title">Outer Ring</div>
+          <div class="concept-desc">
+            Agent mesh boundary. Event horizon separating external chaos from internal order.
+            Defines the system's operational domain.
+          </div>
+        </div>
+        <div class="concept-card">
+          <div class="concept-title">Node Intersections</div>
+          <div class="concept-desc">
+            Autonomous agents and task endpoints. Discrete positions in the semantic graph.
+            Individual intelligent entities in the mesh.
+          </div>
+        </div>
+        <div class="concept-card">
+          <div class="concept-title">Connecting Arcs</div>
+          <div class="concept-desc">
+            HNSW structure showing hierarchical navigable small world connections.
+            Cross-agent coordination pathways and emergent network structure.
+          </div>
+        </div>
+        <div class="concept-card">
+          <div class="concept-title">Gradient Flow</div>
+          <div class="concept-desc">
+            Temporal evolution and shimmer effect. Represents active computation, live system state,
+            and potential energy in the semantic space.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Theme Variants</h2>
+      <div class="icon-grid">
+        <div class="icon-item">
+          <img src="icon.svg" alt="Dark theme">
+          <div class="icon-label">Dark Theme (Primary)</div>
+        </div>
+        <div class="icon-item" style="background: #fafafa;">
+          <img src="icon-light.svg" alt="Light theme">
+          <div class="icon-label" style="color: #333;">Light Theme (Alternative)</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Technical Details</h2>
+      <div class="concept-grid">
+        <div class="concept-card">
+          <div class="concept-title">Code Generation</div>
+          <div class="concept-desc">
+            100% algorithmically generated via <code>scripts/generate-icon.ts</code>.
+            Parametric design allows instant regeneration with different parameters.
+          </div>
+        </div>
+        <div class="concept-card">
+          <div class="concept-title">Vector Format</div>
+          <div class="concept-desc">
+            Pure SVG with gradient definitions and SMIL animations.
+            Infinitely scalable without quality loss.
+          </div>
+        </div>
+        <div class="concept-card">
+          <div class="concept-title">Performance</div>
+          <div class="concept-desc">
+            ~20 primitives (circles, lines, paths). 60fps animation capable.
+            Minimal GPU usage, fast rasterization at any size.
+          </div>
+        </div>
+        <div class="concept-card">
+          <div class="concept-title">Accessibility</div>
+          <div class="concept-desc">
+            High contrast (WCAG AAA). Works in monochrome. ASCII fallback for screen readers.
+            Clear visual hierarchy.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer style="text-align: center; padding: 40px 0; color: #555; border-top: 1px solid #333; margin-top: 60px;">
+      <p>Zero Sigil © 2025 Terminals Technologies</p>
+      <p style="margin-top: 10px; font-size: 0.9em;">
+        Generated algorithmically using principles of sacred geometry, information theory, and graph topology.
+      </p>
+    </footer>
+  </div>
+</body>
+</html>

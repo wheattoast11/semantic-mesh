@@ -1,0 +1,39 @@
+---
+description: Decomposes complex task into subtasks based on historical patterns
+schema:
+  task:
+    type: object
+    required: true
+    description: Parent task to decompose
+  similar_tasks:
+    type: array
+    required: false
+    description: Historical similar task decompositions
+  max_subtasks:
+    type: number
+    required: false
+    description: Maximum number of subtasks to create
+---
+Decompose the following task into {{max_subtasks}} or fewer subtasks:
+
+Parent Task: {{task.payload.description}}
+
+{{#if similar_tasks}}
+Historical Patterns (similar decompositions):
+{{#each similar_tasks}}
+Task: {{this.payload.description}}
+Subtasks:
+{{#each this.subtasks}}
+  {{@index}}. {{this.payload.description}}
+{{/each}}
+
+{{/each}}
+{{/if}}
+
+Create a structured decomposition that:
+1. Breaks the task into logical, self-contained units
+2. Follows successful historical patterns when available
+3. Ensures subtasks can be executed in parallel or sequence
+4. Maintains clear dependencies and ordering
+
+Provide subtask descriptions that are specific and actionable.

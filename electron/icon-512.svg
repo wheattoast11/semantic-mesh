@@ -1,0 +1,398 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="512" height="512" viewBox="0 0 512 512"
+     xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <rect width="512" height="512" fill="#0a0a0a" />
+  <defs>
+      <radialGradient id="convergenceGradient" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" style="stop-color:#00d4ff;stop-opacity:1" />
+        <stop offset="50%" style="stop-color:#ffffff;stop-opacity:0.8" />
+        <stop offset="100%" style="stop-color:#ffffff;stop-opacity:0.3" />
+      </radialGradient>
+
+      <radialGradient id="shimmerGradient" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" style="stop-color:#00d4ff;stop-opacity:1">
+          <animate attributeName="stop-opacity" values="1;0.5;1" dur="3s" repeatCount="indefinite" />
+        </stop>
+        <stop offset="100%" style="stop-color:#ffffff;stop-opacity:0.2" />
+      </radialGradient>
+    </defs>
+  <g id="zero-sigil">
+    
+    <circle
+      cx="256"
+      cy="256"
+      r="215.04"
+      fill="none"
+      stroke="url(#convergenceGradient)"
+      stroke-width="4"
+      opacity="0.6"
+    />
+  
+    
+      <line
+        x1="256"
+        y1="174.07999999999998"
+        x2="256"
+        y2="40.96000000000001"
+        stroke="url(#convergenceGradient)"
+        stroke-width="3.2"
+        opacity="0.7"
+      />
+    
+    
+      <line
+        x1="296.96"
+        y1="185.05519892197879"
+        x2="363.52"
+        y2="69.7698971701943"
+        stroke="url(#convergenceGradient)"
+        stroke-width="3.2"
+        opacity="0.7"
+      />
+    
+    
+      <line
+        x1="326.9448010780212"
+        y1="215.04"
+        x2="442.2301028298057"
+        y2="148.48000000000002"
+        stroke="url(#convergenceGradient)"
+        stroke-width="3.2"
+        opacity="0.7"
+      />
+    
+    
+      <line
+        x1="337.92"
+        y1="256"
+        x2="471.03999999999996"
+        y2="256"
+        stroke="url(#convergenceGradient)"
+        stroke-width="3.2"
+        opacity="0.7"
+      />
+    
+    
+      <line
+        x1="326.9448010780212"
+        y1="296.96"
+        x2="442.2301028298057"
+        y2="363.52"
+        stroke="url(#convergenceGradient)"
+        stroke-width="3.2"
+        opacity="0.7"
+      />
+    
+    
+      <line
+        x1="296.96"
+        y1="326.9448010780212"
+        x2="363.52"
+        y2="442.2301028298057"
+        stroke="url(#convergenceGradient)"
+        stroke-width="3.2"
+        opacity="0.7"
+      />
+    
+    
+      <line
+        x1="256"
+        y1="337.92"
+        x2="256"
+        y2="471.03999999999996"
+        stroke="url(#convergenceGradient)"
+        stroke-width="3.2"
+        opacity="0.7"
+      />
+    
+    
+      <line
+        x1="215.03999999999996"
+        y1="326.9448010780212"
+        x2="148.47999999999996"
+        y2="442.2301028298057"
+        stroke="url(#convergenceGradient)"
+        stroke-width="3.2"
+        opacity="0.7"
+      />
+    
+    
+      <line
+        x1="185.05519892197879"
+        y1="296.96000000000004"
+        x2="69.76989717019435"
+        y2="363.5200000000001"
+        stroke="url(#convergenceGradient)"
+        stroke-width="3.2"
+        opacity="0.7"
+      />
+    
+    
+      <line
+        x1="174.07999999999998"
+        y1="256"
+        x2="40.96000000000001"
+        y2="256"
+        stroke="url(#convergenceGradient)"
+        stroke-width="3.2"
+        opacity="0.7"
+      />
+    
+    
+      <line
+        x1="185.05519892197879"
+        y1="215.04"
+        x2="69.76989717019433"
+        y2="148.47999999999996"
+        stroke="url(#convergenceGradient)"
+        stroke-width="3.2"
+        opacity="0.7"
+      />
+    
+    
+      <line
+        x1="215.03999999999996"
+        y1="185.05519892197879"
+        x2="148.4799999999999"
+        y2="69.76989717019435"
+        stroke="url(#convergenceGradient)"
+        stroke-width="3.2"
+        opacity="0.7"
+      />
+    
+    
+        <path
+          d="M 256,62.464 A 193.536,193.536 0 0,1 352.768,88.39290745317487"
+          fill="none"
+          stroke="#ffffff"
+          stroke-width="2"
+          opacity="0.2"
+        />
+      
+    
+        <path
+          d="M 352.768,88.39290745317487 A 193.536,193.536 0 0,1 423.60709254682513,159.232"
+          fill="none"
+          stroke="#ffffff"
+          stroke-width="2"
+          opacity="0.2"
+        />
+      
+    
+        <path
+          d="M 423.60709254682513,159.232 A 193.536,193.536 0 0,1 449.536,256"
+          fill="none"
+          stroke="#ffffff"
+          stroke-width="2"
+          opacity="0.2"
+        />
+      
+    
+        <path
+          d="M 449.536,256 A 193.536,193.536 0 0,1 423.60709254682513,352.768"
+          fill="none"
+          stroke="#ffffff"
+          stroke-width="2"
+          opacity="0.2"
+        />
+      
+    
+        <path
+          d="M 423.60709254682513,352.768 A 193.536,193.536 0 0,1 352.768,423.60709254682513"
+          fill="none"
+          stroke="#ffffff"
+          stroke-width="2"
+          opacity="0.2"
+        />
+      
+    
+        <path
+          d="M 352.768,423.60709254682513 A 193.536,193.536 0 0,1 256,449.536"
+          fill="none"
+          stroke="#ffffff"
+          stroke-width="2"
+          opacity="0.2"
+        />
+      
+    
+        <path
+          d="M 256,449.536 A 193.536,193.536 0 0,1 159.23199999999997,423.60709254682513"
+          fill="none"
+          stroke="#ffffff"
+          stroke-width="2"
+          opacity="0.2"
+        />
+      
+    
+        <path
+          d="M 159.23199999999997,423.60709254682513 A 193.536,193.536 0 0,1 88.3929074531749,352.7680000000001"
+          fill="none"
+          stroke="#ffffff"
+          stroke-width="2"
+          opacity="0.2"
+        />
+      
+    
+        <path
+          d="M 88.3929074531749,352.7680000000001 A 193.536,193.536 0 0,1 62.464,256"
+          fill="none"
+          stroke="#ffffff"
+          stroke-width="2"
+          opacity="0.2"
+        />
+      
+    
+        <path
+          d="M 62.464,256 A 193.536,193.536 0 0,1 88.3929074531749,159.23199999999997"
+          fill="none"
+          stroke="#ffffff"
+          stroke-width="2"
+          opacity="0.2"
+        />
+      
+    
+        <path
+          d="M 88.3929074531749,159.23199999999997 A 193.536,193.536 0 0,1 159.2319999999999,88.3929074531749"
+          fill="none"
+          stroke="#ffffff"
+          stroke-width="2"
+          opacity="0.2"
+        />
+      
+    
+        <path
+          d="M 159.2319999999999,88.3929074531749 A 193.536,193.536 0 0,1 256,62.464"
+          fill="none"
+          stroke="#ffffff"
+          stroke-width="2"
+          opacity="0.2"
+        />
+      
+    
+        <circle
+          cx="256"
+          cy="40.96000000000001"
+          r="15.36"
+          fill="url(#convergenceGradient)"
+          opacity="0.8"
+        />
+      
+    
+        <circle
+          cx="363.52"
+          cy="69.7698971701943"
+          r="15.36"
+          fill="url(#convergenceGradient)"
+          opacity="0.8"
+        />
+      
+    
+        <circle
+          cx="442.2301028298057"
+          cy="148.48000000000002"
+          r="15.36"
+          fill="url(#convergenceGradient)"
+          opacity="0.8"
+        />
+      
+    
+        <circle
+          cx="471.03999999999996"
+          cy="256"
+          r="15.36"
+          fill="url(#convergenceGradient)"
+          opacity="0.8"
+        />
+      
+    
+        <circle
+          cx="442.2301028298057"
+          cy="363.52"
+          r="15.36"
+          fill="url(#convergenceGradient)"
+          opacity="0.8"
+        />
+      
+    
+        <circle
+          cx="363.52"
+          cy="442.2301028298057"
+          r="15.36"
+          fill="url(#convergenceGradient)"
+          opacity="0.8"
+        />
+      
+    
+        <circle
+          cx="256"
+          cy="471.03999999999996"
+          r="15.36"
+          fill="url(#convergenceGradient)"
+          opacity="0.8"
+        />
+      
+    
+        <circle
+          cx="148.47999999999996"
+          cy="442.2301028298057"
+          r="15.36"
+          fill="url(#convergenceGradient)"
+          opacity="0.8"
+        />
+      
+    
+        <circle
+          cx="69.76989717019435"
+          cy="363.5200000000001"
+          r="15.36"
+          fill="url(#convergenceGradient)"
+          opacity="0.8"
+        />
+      
+    
+        <circle
+          cx="40.96000000000001"
+          cy="256"
+          r="15.36"
+          fill="url(#convergenceGradient)"
+          opacity="0.8"
+        />
+      
+    
+        <circle
+          cx="69.76989717019433"
+          cy="148.47999999999996"
+          r="15.36"
+          fill="url(#convergenceGradient)"
+          opacity="0.8"
+        />
+      
+    
+        <circle
+          cx="148.4799999999999"
+          cy="69.76989717019435"
+          r="15.36"
+          fill="url(#convergenceGradient)"
+          opacity="0.8"
+        />
+      
+    
+    <circle
+      cx="256"
+      cy="256"
+      r="61.44"
+      fill="none"
+      stroke="#00d4ff"
+      stroke-width="4.8"
+    />
+  
+    
+    <circle
+      cx="256"
+      cy="256"
+      r="24.576"
+      fill="url(#shimmerGradient)"
+    />
+  
+  </g>
+</svg>

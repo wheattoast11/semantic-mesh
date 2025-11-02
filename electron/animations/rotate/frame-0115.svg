@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="256" height="256" viewBox="0 0 256 256"
+     xmlns="http://www.w3.org/2000/svg">
+  <rect width="256" height="256" fill="#0a0a0a" />
+  <defs>
+    <radialGradient id="rotateGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#00d4ff;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#ffffff;stop-opacity:0.3" />
+    </radialGradient>
+  </defs>
+  <g>
+    <circle cx="128" cy="128" r="107.52" fill="none"
+            stroke="url(#rotateGrad)" stroke-width="2" opacity="0.6" />
+    <g transform="rotate(345, 128, 128)">
+      <line x1="128" y1="87.03999999999999" x2="128" y2="20.480000000000004" stroke="url(#rotateGrad)" stroke-width="1.5" opacity="0.7" />
+    <line x1="156.963093757401" y1="99.03690624259902" x2="204.02812111317758" y2="51.971878886822424" stroke="url(#rotateGrad)" stroke-width="1.5" opacity="0.7" />
+    <line x1="168.96" y1="128" x2="235.51999999999998" y2="128" stroke="url(#rotateGrad)" stroke-width="1.5" opacity="0.7" />
+    <line x1="156.963093757401" y1="156.963093757401" x2="204.02812111317758" y2="204.02812111317758" stroke="url(#rotateGrad)" stroke-width="1.5" opacity="0.7" />
+    <line x1="128" y1="168.96" x2="128" y2="235.51999999999998" stroke="url(#rotateGrad)" stroke-width="1.5" opacity="0.7" />
+    <line x1="99.03690624259902" y1="156.963093757401" x2="51.971878886822424" y2="204.02812111317758" stroke="url(#rotateGrad)" stroke-width="1.5" opacity="0.7" />
+    <line x1="87.03999999999999" y1="128" x2="20.480000000000004" y2="128" stroke="url(#rotateGrad)" stroke-width="1.5" opacity="0.7" />
+    <line x1="99.036906242599" y1="99.03690624259902" x2="51.971878886822395" y2="51.971878886822424" stroke="url(#rotateGrad)" stroke-width="1.5" opacity="0.7" />
+      <circle cx="128" cy="20.480000000000004" r="3" fill="#00d4ff" opacity="0.8" />
+      <circle cx="204.02812111317758" cy="51.971878886822424" r="3" fill="#00d4ff" opacity="0.8" />
+      <circle cx="235.51999999999998" cy="128" r="3" fill="#00d4ff" opacity="0.8" />
+      <circle cx="204.02812111317758" cy="204.02812111317758" r="3" fill="#00d4ff" opacity="0.8" />
+      <circle cx="128" cy="235.51999999999998" r="3" fill="#00d4ff" opacity="0.8" />
+      <circle cx="51.971878886822424" cy="204.02812111317758" r="3" fill="#00d4ff" opacity="0.8" />
+      <circle cx="20.480000000000004" cy="128" r="3" fill="#00d4ff" opacity="0.8" />
+      <circle cx="51.971878886822395" cy="51.971878886822424" r="3" fill="#00d4ff" opacity="0.8" />
+    </g>
+    <circle cx="128" cy="128" r="30.72" fill="none"
+            stroke="#00d4ff" stroke-width="2" />
+    <circle cx="128" cy="128" r="12.288" fill="#00d4ff" />
+  </g>
+</svg>

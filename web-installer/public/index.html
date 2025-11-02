@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Install Zero - AI Agent Platform</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 800px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 4rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      text-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .tagline {
+      font-size: 1.5rem;
+      margin-bottom: 3rem;
+      opacity: 0.95;
+    }
+
+    .download-section {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 3rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    }
+
+    #detected-platform {
+      font-size: 1.2rem;
+      margin-bottom: 1.5rem;
+      opacity: 0.9;
+    }
+
+    .download-button {
+      background: white;
+      color: #667eea;
+      border: none;
+      padding: 1.2rem 3rem;
+      font-size: 1.3rem;
+      font-weight: 600;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .download-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .other-platforms {
+      margin-top: 2rem;
+      font-size: 0.9rem;
+    }
+
+    .other-platforms a {
+      color: white;
+      text-decoration: underline;
+      margin: 0 0.5rem;
+    }
+
+    .terminal {
+      background: #1e1e1e;
+      border-radius: 10px;
+      padding: 2rem;
+      margin: 2rem 0;
+      font-family: 'Monaco', 'Menlo', 'Courier New', monospace;
+      font-size: 0.9rem;
+      text-align: left;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .terminal-header {
+      color: #888;
+      margin-bottom: 1rem;
+    }
+
+    .terminal-content {
+      color: #0f0;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 10px;
+      padding: 1.5rem;
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    .loading {
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Zero</h1>
+    <div class="tagline">The AI Agent Platform</div>
+
+    <div class="download-section">
+      <div id="detected-platform" class="loading">Detecting your platform...</div>
+      <a href="#" id="download-button" class="download-button" style="display:none;">
+        Download Zero
+      </a>
+      <div class="other-platforms" id="other-platforms" style="display:none;">
+        Other platforms:
+        <a href="/download?platform=macos-arm64">macOS (Apple Silicon)</a>
+        <a href="/download?platform=macos-x64">macOS (Intel)</a>
+        <a href="/download?platform=windows-x64">Windows</a>
+        <a href="/download?platform=linux-x64">Linux (x64)</a>
+      </div>
+    </div>
+
+    <div class="terminal">
+      <div class="terminal-header"># One-line install (Linux)</div>
+      <div class="terminal-content">
+        $ curl -fsSL https://terminals.tech/install.sh | sh
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat-card">
+        <div class="stat-value" id="total-downloads" class="loading">--</div>
+        <div class="stat-label">Total Downloads</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="active-users" class="loading">--</div>
+        <div class="stat-label">Active Users (24h)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="uptime" class="loading">--</div>
+        <div class="stat-label">Uptime (hours)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="version" class="loading">--</div>
+        <div class="stat-label">Latest Version</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Platform detection
+    function detectPlatform() {
+      const ua = navigator.userAgent.toLowerCase();
+      const platform = navigator.platform.toLowerCase();
+
+      if (platform.includes('mac')) {
+        return /arm|aarch64/i.test(ua) ? 'macos-arm64' : 'macos-x64';
+      } else if (platform.includes('win')) {
+        return 'windows-x64';
+      } else if (platform.includes('linux')) {
+        return /arm|aarch64/i.test(ua) ? 'linux-arm64' : 'linux-x64';
+      }
+
+      return 'unknown';
+    }
+
+    function getPlatformName(platform) {
+      const names = {
+        'macos-arm64': 'macOS (Apple Silicon)',
+        'macos-x64': 'macOS (Intel)',
+        'windows-x64': 'Windows',
+        'linux-x64': 'Linux',
+        'linux-arm64': 'Linux (ARM)',
+      };
+      return names[platform] || 'Unknown Platform';
+    }
+
+    // Initialize
+    const detectedPlatform = detectPlatform();
+    const platformEl = document.getElementById('detected-platform');
+    const downloadBtn = document.getElementById('download-button');
+    const otherPlatforms = document.getElementById('other-platforms');
+
+    if (detectedPlatform !== 'unknown') {
+      platformEl.textContent = `Detected: ${getPlatformName(detectedPlatform)}`;
+      platformEl.classList.remove('loading');
+
+      downloadBtn.href = `/download?platform=${detectedPlatform}`;
+      downloadBtn.style.display = 'inline-block';
+
+      otherPlatforms.style.display = 'block';
+    } else {
+      platformEl.textContent = 'Could not detect platform - please choose below';
+      platformEl.classList.remove('loading');
+      otherPlatforms.style.display = 'block';
+    }
+
+    // Fetch stats
+    async function updateStats() {
+      try {
+        const response = await fetch('/api/stats');
+        const stats = await response.json();
+
+        document.getElementById('total-downloads').textContent = stats.totalDownloads.toLocaleString();
+        document.getElementById('total-downloads').classList.remove('loading');
+
+        document.getElementById('active-users').textContent = stats.activeUsers24h.toLocaleString();
+        document.getElementById('active-users').classList.remove('loading');
+
+        const uptimeHours = Math.floor(stats.uptime / 3600);
+        document.getElementById('uptime').textContent = uptimeHours.toLocaleString();
+        document.getElementById('uptime').classList.remove('loading');
+
+        document.getElementById('version').textContent = `v${stats.version}`;
+        document.getElementById('version').classList.remove('loading');
+      } catch (error) {
+        console.error('Failed to fetch stats:', error);
+      }
+    }
+
+    updateStats();
+    setInterval(updateStats, 30000); // Update every 30s
+  </script>
+</body>
+</html>

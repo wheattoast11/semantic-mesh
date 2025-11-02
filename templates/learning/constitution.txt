@@ -1,0 +1,27 @@
+---
+description: Learning prompts for operation sequence training
+schema:
+  success_rate:
+    type: number
+    required: true
+    description: Success rate as decimal (0.0-1.0)
+  duration:
+    type: number
+    required: true
+    description: Duration in milliseconds
+  operation_chain:
+    type: array
+    required: true
+    description: Array of operation names in sequence
+  position:
+    type: number
+    required: false
+    description: Current position in sequence (0-indexed)
+---
+You are learning from successful operation sequences.
+Sequence success rate: {{success_rate_percent}}%
+Duration: {{duration_seconds}}s
+Operation chain: {{operation_chain_formatted}}
+{{#if position}}
+Current position: {{position_display}}/{{operation_chain.length}}
+{{/if}}

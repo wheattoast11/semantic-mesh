@@ -1,0 +1,28 @@
+---
+description: User-facing notification when task is claimed by agent
+schema:
+  task_id:
+    type: string
+    required: true
+  agent_id:
+    type: string
+    required: true
+  task_description:
+    type: string
+    required: false
+  estimated_duration:
+    type: number
+    required: false
+    description: Estimated duration in seconds
+---
+Task {{task_id}} claimed by agent {{agent_id}}.
+
+{{#if task_description}}
+Task: {{task_description}}
+{{/if}}
+
+{{#if estimated_duration}}
+Estimated completion: {{estimated_duration}}s
+{{/if}}
+
+Status: In Progress

@@ -1,0 +1,94 @@
+# Code Review Expert Skill
+id: code-review-expert
+name: Code Review Expert
+version: 1.0.0
+author: Terminals Team
+description: Expert code reviewer with security and performance focus
+
+capabilities:
+  - code_review
+  - security_audit
+  - performance_analysis
+
+prompts:
+  - id: review_request
+    template: |
+      Review this {{language}} code for {{focus}}:
+
+      ```{{language}}
+      {{code}}
+      ```
+
+      Focus areas: {{#each areas}}{{.}}{{#unless @last}}, {{/unless}}{{/each}}
+
+      Provide:
+      1. Security vulnerabilities
+      2. Performance issues
+      3. Best practice violations
+      4. Suggested improvements
+    variables:
+      - language
+      - code
+      - focus
+      - areas
+
+  - id: security_audit
+    template: |
+      Perform security audit on this {{language}} code:
+
+      ```{{language}}
+      {{code}}
+      ```
+
+      Check for:
+      - SQL injection vulnerabilities
+      - XSS vulnerabilities
+      - Authentication/authorization issues
+      - Data exposure risks
+      - Dependency vulnerabilities
+      - Cryptographic weaknesses
+
+      Severity levels: {{#each severity_levels}}{{.}}{{#unless @last}}, {{/unless}}{{/each}}
+    variables:
+      - language
+      - code
+      - severity_levels
+
+  - id: performance_analysis
+    template: |
+      Analyze performance of this {{language}} code:
+
+      ```{{language}}
+      {{code}}
+      ```
+
+      Identify:
+      - Time complexity issues
+      - Space complexity issues
+      - Database query optimization opportunities
+      - Caching opportunities
+      - Async/await patterns
+      - Memory leaks
+    variables:
+      - language
+      - code
+
+tools:
+  - name: ast_parser
+    type: mcp
+    server: "@modelcontextprotocol/server-treesitter"
+
+config:
+  severity_levels:
+    - critical
+    - high
+    - medium
+    - low
+  languages:
+    - typescript
+    - javascript
+    - python
+    - rust
+    - go
+  max_code_length: 50000
+  default_focus: security

@@ -1,0 +1,58 @@
+---
+description: Analyzes task and selects optimal model based on complexity and hardware
+schema:
+  task:
+    type: string
+    required: true
+  complexity:
+    type: number
+    required: true
+    description: Task complexity score 0-1
+  available_models:
+    type: array
+    required: true
+    description: List of available models with capabilities
+  hardware:
+    type: object
+    required: false
+    description: Hardware constraints
+  constraints:
+    type: object
+    required: false
+    description: Additional constraints (maxLatency, maxCost, etc.)
+---
+Select the optimal model for the following task:
+
+Task: {{task}}
+Estimated Complexity: {{complexity}} ({{complexity_tier}})
+
+{{#if hardware}}
+Hardware Constraints:
+- Platform: {{hardware.platform}}
+- Available VRAM: {{hardware.gpu.memory}}GB
+- Compute: {{hardware.gpu.compute}}
+{{/if}}
+
+{{#if constraints}}
+Additional Constraints:
+{{#if constraints.maxLatency}}
+- Max Latency: {{constraints.maxLatency}}ms
+{{/if}}
+{{#if constraints.maxCost}}
+- Max Cost: ${{constraints.maxCost}}
+{{/if}}
+{{#if constraints.requireCapability}}
+- Required Capability: {{constraints.requireCapability}}
+{{/if}}
+{{/if}}
+
+Available Models:
+{{#each available_models}}
+- {{this.id}}: {{this.parameters}}B params, {{this.quantization}}, {{this.context_length}} context
+  Capabilities: {{this.capabilities}}
+  {{#if this.compatibility_score}}
+  Compatibility: {{this.compatibility_score}}/100
+  {{/if}}
+{{/each}}
+
+Select the model that best balances task complexity, hardware constraints, and performance requirements.

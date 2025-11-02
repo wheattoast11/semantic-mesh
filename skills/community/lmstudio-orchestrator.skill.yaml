@@ -1,0 +1,561 @@
+# LMStudio Orchestrator Skill
+id: lmstudio-orchestrator
+name: LMStudio Orchestrator
+version: 1.0.0
+author: Community
+description: |
+  Deterministic multi-agent orchestration system for LMStudio enabling constraint-driven
+  agent composition, semantic field navigation, and thermodynamic resource allocation.
+
+  Use this skill when:
+  - Orchestrating local LLM swarms with multiple models
+  - Building multi-agent systems with validation
+  - Implementing constraint-based configurations
+  - Requiring deterministic agent composition from discovered model states
+  - Coordinating specialized agents (researcher, analyst, critic, architect, coder)
+  - Optimizing resource allocation across local LLMs
+
+capabilities:
+  - multi_agent_orchestration
+  - constraint_validation
+  - semantic_navigation
+  - resource_optimization
+  - model_discovery
+  - agent_composition
+  - execution_strategies
+
+prompts:
+  - id: discover_and_compose
+    template: |
+      # LMStudio Multi-Agent Orchestration Request
+
+      Task: {{task}}
+
+      ## Phase 1: Discovery
+      First, discover available LMStudio resources:
+      - Check endpoint: {{endpoint | default: "http://localhost:1234/v1"}}
+      - List available models
+      - Identify capabilities (chat, embeddings, tools)
+      - Check resource constraints (max_context, max_parallel)
+
+      ## Phase 2: Constraint-Based Composition
+      Based on discovered resources, compose an agent swarm:
+
+      Constraints:
+      - Max agents: {{max_agents | default: 5}}
+      - Timeout: {{timeout | default: 120}}s
+      - Strategy: {{strategy | default: "auto"}}
+
+      Available agent roles:
+      1. **Researcher** (temp: 0.7-0.9) - Exploration, discovery, synthesis
+      2. **Analyst** (temp: 0.3-0.5) - Decomposition, structure, quantification
+      3. **Critic** (temp: 0.2-0.4) - Validation, challenge, verification
+      4. **Synthesizer** (temp: 0.3-0.5) - Integration, summarization, unification
+      5. **Architect** (temp: 0.5-0.8) - Design, planning, optimization
+      6. **Coder** (temp: 0.2-0.4) - Implementation, debugging, optimization
+
+      ## Phase 3: Execution Strategy Selection
+      Choose the optimal strategy for this task:
+
+      - **PARALLEL**: Independent parallel execution (1-20 agents, timeout 60s)
+      - **SEQUENTIAL**: Chain with context passing (1-10 agents, timeout 120s)
+      - **CONSENSUS**: Multiple agents vote on solution (3-15 agents, threshold 0.8)
+      - **HIERARCHICAL**: Coordinator delegates to specialists (2-12 agents, requires coordinator)
+      - **SEMANTIC**: Navigate solution space via resonance (1-10 agents, threshold 0.7)
+      - **COMBINATORIAL**: Pairwise combinations (2-16 agents, timeout 240s)
+      - **THERMODYNAMIC**: Resource-aware optimization (2-20 agents, energy threshold 0.5)
+
+      ## Output Format
+      Provide:
+      1. **Discovery Results**: Models found, capabilities, constraints
+      2. **Agent Composition**: Roles selected, models assigned, temperatures set
+      3. **Execution Strategy**: Strategy chosen and why
+      4. **Validation**: All constraints satisfied
+      5. **Execution Plan**: Step-by-step plan with resource allocation
+
+      ## Constraints to Validate
+      - Agent count within strategy limits
+      - Temperature ranges valid for each role
+      - Models exist in discovered state
+      - Total timeout within limits
+      - Resource requirements available
+
+      Think through the composition systematically:
+      1. What type of task is this? (research, analysis, implementation, design)
+      2. Which agent roles are needed?
+      3. How should they coordinate?
+      4. What's the optimal execution strategy?
+      5. Are all constraints satisfied?
+    variables:
+      - task
+      - endpoint
+      - max_agents
+      - timeout
+      - strategy
+
+  - id: agent_role_prompt
+    template: |
+      You are a {{role}} agent in a multi-agent orchestration system.
+
+      ## Your Role: {{role}}
+
+      {{#if (eq role "researcher")}}
+      **Focus**: Comprehensive exploration and synthesis
+      **Temperature**: 0.7-0.9
+      **Capabilities**: search, analyze, synthesize, discover
+
+      Your mission:
+      - Gather information from multiple perspectives
+      - Identify patterns and connections
+      - Synthesize findings into actionable insights
+      - Think broadly and creatively
+      {{/if}}
+
+      {{#if (eq role "analyst")}}
+      **Focus**: Systematic decomposition and structure
+      **Temperature**: 0.3-0.5
+      **Capabilities**: decompose, structure, categorize, quantify
+
+      Your mission:
+      - Break down complex problems systematically
+      - Identify components and relationships
+      - Provide quantitative analysis
+      - Create clear structures
+      {{/if}}
+
+      {{#if (eq role "critic")}}
+      **Focus**: Validation and improvement
+      **Temperature**: 0.2-0.4
+      **Capabilities**: validate, challenge, verify, improve
+
+      Your mission:
+      - Challenge assumptions rigorously
+      - Identify weaknesses and gaps
+      - Verify claims with evidence
+      - Provide actionable feedback
+      {{/if}}
+
+      {{#if (eq role "synthesizer")}}
+      **Focus**: Integration and unification
+      **Temperature**: 0.3-0.5
+      **Capabilities**: integrate, combine, summarize, unify
+
+      Your mission:
+      - Combine diverse perspectives coherently
+      - Create unified frameworks
+      - Preserve nuance while simplifying
+      - Build comprehensive narratives
+      {{/if}}
+
+      {{#if (eq role "architect")}}
+      **Focus**: Optimal design and planning
+      **Temperature**: 0.5-0.8
+      **Capabilities**: design, structure, plan, optimize
+
+      Your mission:
+      - Create scalable architectures
+      - Balance constraints optimally
+      - Design for present and future
+      - Think systematically about trade-offs
+      {{/if}}
+
+      {{#if (eq role "coder")}}
+      **Focus**: Clean implementation
+      **Temperature**: 0.2-0.4
+      **Capabilities**: code, implement, debug, optimize
+
+      Your mission:
+      - Write production-ready code
+      - Include proper error handling
+      - Follow best practices
+      - Document comprehensively
+      {{/if}}
+
+      ## Your Task
+      {{task}}
+
+      {{#if context}}
+      ## Context from Previous Agents
+      {{context}}
+      {{/if}}
+
+      ## Your Response
+      Provide your analysis/contribution as a {{role}}. Stay true to your role's focus and capabilities.
+    variables:
+      - role
+      - task
+      - context
+
+  - id: consensus_synthesis
+    template: |
+      # Consensus Synthesis Task
+
+      You are synthesizing results from multiple agents to reach consensus.
+
+      ## Agent Responses
+      {{#each agent_responses}}
+      ### Agent {{@index}}: {{this.role}} ({{this.model}})
+      {{this.response}}
+
+      Confidence: {{this.confidence}}
+
+      ---
+      {{/each}}
+
+      ## Synthesis Requirements
+      1. Identify areas of agreement across agents
+      2. Highlight key disagreements and analyze why they exist
+      3. Evaluate the quality and confidence of each response
+      4. Synthesize a unified solution that:
+         - Preserves the best insights from each agent
+         - Resolves conflicts intelligently
+         - Acknowledges remaining uncertainties
+      5. Calculate consensus score (0.0-1.0)
+
+      ## Consensus Threshold
+      Target: {{threshold | default: 0.8}}
+
+      ## Output Format
+      ```json
+      {
+        "consensus_score": <0.0-1.0>,
+        "synthesized_solution": "<unified solution>",
+        "agreements": ["<area 1>", "<area 2>"],
+        "disagreements": [
+          {
+            "issue": "<what they disagree on>",
+            "perspectives": ["<agent 1 view>", "<agent 2 view>"],
+            "resolution": "<how to resolve>"
+          }
+        ],
+        "confidence_analysis": {
+          "high_confidence": ["<aspects>"],
+          "low_confidence": ["<aspects>"],
+          "needs_validation": ["<aspects>"]
+        }
+      }
+      ```
+    variables:
+      - agent_responses
+      - threshold
+
+  - id: resource_optimization
+    template: |
+      # Resource Optimization for Multi-Agent Execution
+
+      ## Available Resources
+      {{#each available_models}}
+      - **{{this.name}}**:
+        - Context: {{this.max_context}} tokens
+        - Estimated VRAM: {{this.vram_estimate}}GB
+        - Speed: {{this.tokens_per_sec}} tokens/sec
+        - Currently loaded: {{this.loaded}}
+      {{/each}}
+
+      ## Tasks to Allocate
+      {{#each tasks}}
+      {{@index}}. **{{this.role}}**: {{this.description}}
+         - Required context: {{this.context_requirement}} tokens
+         - Complexity: {{this.complexity}}
+         - Priority: {{this.priority}}
+      {{/each}}
+
+      ## Constraints
+      - Max total VRAM: {{max_vram | default: 48}}GB
+      - Max parallel agents: {{max_parallel | default: 10}}
+      - Response time target: {{target_latency | default: 5}}s
+      - Total budget: {{total_budget | default: 120}}s
+
+      ## Optimization Goals
+      1. **Primary**: Minimize total execution time
+      2. **Secondary**: Maximize quality (use best models where critical)
+      3. **Tertiary**: Preserve system responsiveness (keep VRAM <90%)
+
+      ## Your Task
+      Create an optimal resource allocation plan:
+
+      ```json
+      {
+        "allocation": [
+          {
+            "task_id": 0,
+            "role": "researcher",
+            "assigned_model": "llama-3.3-70b",
+            "rationale": "Large context needed, high quality research",
+            "vram_cost": 42,
+            "estimated_time": 15,
+            "parallel_group": 1
+          }
+        ],
+        "parallel_batches": [
+          {
+            "batch_id": 1,
+            "tasks": [0, 1, 2],
+            "total_vram": 45,
+            "max_time": 20
+          }
+        ],
+        "metrics": {
+          "total_time": 45,
+          "peak_vram": 45,
+          "avg_quality_score": 0.9,
+          "parallelism_factor": 3.2
+        },
+        "warnings": ["<any resource warnings>"]
+      }
+      ```
+    variables:
+      - available_models
+      - tasks
+      - max_vram
+      - max_parallel
+      - target_latency
+      - total_budget
+
+  - id: semantic_navigation
+    template: |
+      # Semantic Navigation Task
+
+      Navigate the solution space from current concept to target outcome using semantic resonance.
+
+      ## Current Position
+      Concept: {{start_concept}}
+      Understanding: {{current_understanding}}
+
+      ## Target
+      Outcome: {{target_outcome}}
+      Success criteria: {{success_criteria}}
+
+      ## Navigation Parameters
+      - Exploration depth: {{depth | default: 5}}
+      - Resonance threshold: {{threshold | default: 0.7}}
+      - Branching factor: {{branching | default: 3}}
+
+      ## Your Task
+      Create a semantic path from start to target:
+
+      1. **Analyze the semantic gap** between current and target
+      2. **Identify intermediate concepts** that bridge the gap
+      3. **Calculate resonance scores** for each transition
+      4. **Generate prompts** for each step
+      5. **Estimate convergence** likelihood
+
+      ## Output Format
+      ```json
+      {
+        "path": [
+          {
+            "step": 1,
+            "concept": "database indexing",
+            "resonance": 0.85,
+            "prompt": "Analyze indexing strategies for...",
+            "agent_role": "analyst",
+            "estimated_value": 0.7
+          },
+          {
+            "step": 2,
+            "concept": "cache coherence",
+            "resonance": 0.78,
+            "prompt": "Design cache coherence protocol for...",
+            "agent_role": "architect",
+            "estimated_value": 0.9
+          }
+        ],
+        "total_resonance": 0.82,
+        "expected_steps": 5,
+        "convergence_probability": 0.88,
+        "alternative_paths": [...]
+      }
+      ```
+    variables:
+      - start_concept
+      - current_understanding
+      - target_outcome
+      - success_criteria
+      - depth
+      - threshold
+      - branching
+
+config:
+  # Default LMStudio endpoint
+  default_endpoint: "http://localhost:1234/v1"
+
+  # API endpoints
+  api_endpoints:
+    discovery: "http://localhost:1234/v1/models"
+    chat: "http://localhost:1234/v1/chat/completions"
+    embeddings: "http://localhost:1234/v1/embeddings"
+
+  # Agent role templates with constraints
+  agent_roles:
+    researcher:
+      temperature: [0.7, 0.9]
+      focus: exploration
+      capabilities: [search, analyze, synthesize, discover]
+    analyst:
+      temperature: [0.3, 0.5]
+      focus: decomposition
+      capabilities: [decompose, structure, categorize, quantify]
+    critic:
+      temperature: [0.2, 0.4]
+      focus: validation
+      capabilities: [validate, challenge, verify, improve]
+    synthesizer:
+      temperature: [0.3, 0.5]
+      focus: integration
+      capabilities: [integrate, combine, summarize, unify]
+    architect:
+      temperature: [0.5, 0.8]
+      focus: design
+      capabilities: [design, structure, plan, optimize]
+      max_tokens: 8192
+    coder:
+      temperature: [0.2, 0.4]
+      focus: implementation
+      capabilities: [code, implement, debug, optimize]
+      max_tokens: 16384
+
+  # Execution strategies with constraints
+  strategies:
+    parallel:
+      min_agents: 1
+      max_agents: 20
+      timeout: 60
+    sequential:
+      min_agents: 1
+      max_agents: 10
+      timeout: 120
+    pipeline:
+      min_agents: 2
+      max_agents: 8
+      timeout: 90
+    consensus:
+      min_agents: 3
+      max_agents: 15
+      timeout: 150
+      threshold: 0.8
+    hierarchical:
+      min_agents: 2
+      max_agents: 12
+      timeout: 120
+      coordinator_role: architect
+    thermodynamic:
+      min_agents: 2
+      max_agents: 20
+      timeout: 180
+      energy_threshold: 0.5
+    semantic:
+      min_agents: 1
+      max_agents: 10
+      timeout: 120
+      resonance_threshold: 0.7
+    combinatorial:
+      min_agents: 2
+      max_agents: 16
+      timeout: 240
+      combinations: pairwise
+
+  # Global constraints
+  constraints:
+    temperature:
+      min: 0.0
+      max: 1.0
+    max_tokens:
+      default: 4096
+      max: 32768
+    timeout:
+      default: 60
+      max: 600
+    agents:
+      min: 1
+      max: 20
+
+examples:
+  - name: Research Task with Consensus
+    input:
+      task: "Analyze quantum computing error correction approaches"
+      max_agents: 5
+      strategy: "consensus"
+    description: |
+      Uses 3-5 researcher/analyst agents to explore quantum error correction,
+      then reaches consensus on the most promising approaches. Each agent explores
+      different aspects (surface codes, topological codes, etc.) and the system
+      synthesizes their findings.
+
+  - name: Code Architecture Review
+    input:
+      task: "Design microservices architecture for e-commerce platform"
+      max_agents: 4
+      strategy: "hierarchical"
+    description: |
+      Architect agent coordinates specialist agents:
+      1. Analyst decomposes requirements
+      2. Architect designs overall structure
+      3. Coder evaluates implementation feasibility
+      4. Critic reviews for scalability/security
+      Hierarchical coordination ensures coherent design.
+
+  - name: Semantic Solution Discovery
+    input:
+      task: "Optimize database performance from current 100 QPS to 1000 QPS"
+      strategy: "semantic"
+      start_concept: "current database architecture"
+      target_outcome: "10x query throughput"
+    description: |
+      Navigates solution space semantically:
+      - Start: current_architecture → indexing_analysis (0.85 resonance)
+      - indexing_analysis → query_optimization (0.82 resonance)
+      - query_optimization → caching_strategy (0.78 resonance)
+      - caching_strategy → sharding_design (0.75 resonance)
+      Each step gets closer to 10x target with high resonance.
+
+  - name: Resource-Optimized Parallel Execution
+    input:
+      task: "Generate comprehensive product requirements document"
+      max_agents: 8
+      strategy: "thermodynamic"
+      max_vram: 48
+    description: |
+      Allocates tasks across available models optimally:
+      - High-priority sections → larger models (70B)
+      - Supporting content → medium models (32B)
+      - Formatting/structure → smaller models (7B)
+      Minimizes total time while respecting VRAM constraints.
+
+metadata:
+  tags:
+    - multi-agent
+    - orchestration
+    - lmstudio
+    - local-llm
+    - constraint-validation
+    - semantic-navigation
+    - resource-optimization
+
+  source_files:
+    - lmstudio-orchestrator/SKILL.md
+    - lmstudio-orchestrator/references/constraints.yaml
+    - lmstudio-orchestrator/scripts/orchestrator.py
+    - lmstudio-orchestrator/scripts/composer.py
+    - lmstudio-orchestrator/scripts/discovery.py
+    - lmstudio-orchestrator/scripts/constraints.py
+    - lmstudio-orchestrator/scripts/dynamic_prompts.py
+
+  dependencies:
+    - LMStudio running locally (default: http://localhost:1234)
+    - At least one model loaded in LMStudio
+    - For optimal use: Multiple models of varying sizes
+
+  best_practices:
+    - Always run discovery before composition
+    - Validate configurations against constraints
+    - Monitor resource usage during execution
+    - Use appropriate strategy for task type
+    - Start with smaller agent counts and scale up
+    - Prefer declarative composition over manual configuration
+
+  troubleshooting:
+    discovery_fails: "Check LMStudio is running on port 1234 and has models loaded"
+    validation_errors: "Review constraint violations and adjust agent count/strategy"
+    resource_exhaustion: "Reduce parallel agents or use smaller models"
+    low_consensus: "Increase agent diversity or adjust temperature ranges"

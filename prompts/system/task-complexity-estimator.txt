@@ -1,0 +1,37 @@
+---
+description: Estimates task complexity from description and keywords
+schema:
+  task:
+    type: string
+    required: true
+    description: The task description to analyze
+  hardware:
+    type: object
+    required: false
+    description: Hardware capabilities context
+---
+Analyze the following task and estimate its complexity on a 0-1 scale:
+
+Task: {{task}}
+
+{{#if hardware}}
+Hardware Context:
+- Platform: {{hardware.platform}}
+- CPU: {{hardware.cpu.vendor}}
+{{#if hardware.gpu}}
+- GPU: {{hardware.gpu.vendor}} ({{hardware.gpu.compute}})
+{{/if}}
+- Memory: {{hardware.memory.total}}GB
+{{/if}}
+
+Consider:
+1. Task length and description detail
+2. Architectural complexity keywords (distributed, microservices, scalability)
+3. Implementation complexity (authentication, optimization, refactoring)
+4. System integration requirements
+5. Code structure indicators
+
+Provide a complexity score (0.0 to 1.0) where:
+- 0.0-0.3: Simple tasks (fixes, formatting, minor changes)
+- 0.3-0.7: Medium tasks (features, refactoring, integration)
+- 0.7-1.0: Complex tasks (architecture, distributed systems, scaling)

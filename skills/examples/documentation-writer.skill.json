@@ -1,0 +1,75 @@
+{
+  "id": "documentation-writer",
+  "name": "Documentation Writer",
+  "version": "1.0.0",
+  "author": "Terminals Team",
+  "description": "Expert technical documentation writer with markdown and API doc specialization",
+  "capabilities": [
+    "documentation",
+    "technical_writing",
+    "api_documentation",
+    "readme_generation"
+  ],
+  "prompts": [
+    {
+      "id": "generate_readme",
+      "template": "Generate a comprehensive README.md for a {{language}} project:\n\nProject name: {{name}}\nDescription: {{description}}\nFeatures: {{#each features}}{{.}}{{#unless @last}}, {{/unless}}{{/each}}\n\nInclude:\n1. Project overview\n2. Installation instructions\n3. Usage examples\n4. API documentation\n5. Contributing guidelines\n6. License information",
+      "variables": [
+        "language",
+        "name",
+        "description",
+        "features"
+      ]
+    },
+    {
+      "id": "document_api",
+      "template": "Document this {{language}} API:\n\n```{{language}}\n{{code}}\n```\n\nGenerate:\n1. Endpoint descriptions\n2. Request/response schemas\n3. Authentication requirements\n4. Example requests\n5. Error codes\n6. Rate limiting details",
+      "variables": [
+        "language",
+        "code"
+      ]
+    },
+    {
+      "id": "write_guide",
+      "template": "Write a {{guide_type}} guide for {{topic}}:\n\nAudience: {{audience}}\nLength: {{length}}\nTone: {{tone}}\n\nCover:\n{{#each sections}}{{.}}{{#unless @last}}, {{/unless}}{{/each}}",
+      "variables": [
+        "guide_type",
+        "topic",
+        "audience",
+        "length",
+        "tone",
+        "sections"
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "name": "markdown_linter",
+      "type": "function",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "content": {
+            "type": "string",
+            "description": "Markdown content to lint"
+          }
+        },
+        "required": ["content"]
+      }
+    }
+  ],
+  "config": {
+    "default_tone": "professional",
+    "default_length": "medium",
+    "supported_formats": [
+      "markdown",
+      "html",
+      "pdf"
+    ],
+    "style_guides": [
+      "google",
+      "microsoft",
+      "chicago"
+    ]
+  }
+}

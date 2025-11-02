@@ -1,0 +1,114 @@
+# Data Analysis Expert Skill
+id: data-analyst-expert
+name: Data Analysis Expert
+version: 1.0.0
+author: Terminals Team
+description: Expert data analyst with statistical analysis and visualization capabilities
+
+capabilities:
+  - data_analysis
+  - statistical_analysis
+  - data_visualization
+  - data_cleaning
+
+prompts:
+  - id: analyze_dataset
+    template: |
+      Analyze this dataset:
+
+      Dataset: {{dataset_name}}
+      Columns: {{#each columns}}{{.}}{{#unless @last}}, {{/unless}}{{/each}}
+      Rows: {{row_count}}
+
+      Perform:
+      1. Descriptive statistics
+      2. Distribution analysis
+      3. Correlation analysis
+      4. Outlier detection
+      5. Missing value analysis
+    variables:
+      - dataset_name
+      - columns
+      - row_count
+
+  - id: visualize_data
+    template: |
+      Create visualizations for:
+
+      Data: {{data_description}}
+      Chart types: {{#each chart_types}}{{.}}{{#unless @last}}, {{/unless}}{{/each}}
+      Focus: {{focus}}
+
+      Generate:
+      1. Chart specifications
+      2. Color schemes
+      3. Labels and annotations
+      4. Interactive elements
+    variables:
+      - data_description
+      - chart_types
+      - focus
+
+  - id: statistical_test
+    template: |
+      Perform {{test_type}} statistical test:
+
+      Hypothesis: {{hypothesis}}
+      Significance level: {{alpha}}
+      Data groups: {{#each groups}}{{.}}{{#unless @last}}, {{/unless}}{{/each}}
+
+      Provide:
+      1. Test results
+      2. P-value interpretation
+      3. Effect size
+      4. Confidence intervals
+      5. Conclusion
+    variables:
+      - test_type
+      - hypothesis
+      - alpha
+      - groups
+
+tools:
+  - name: pandas_executor
+    type: function
+    schema:
+      type: object
+      properties:
+        code:
+          type: string
+          description: Python pandas code to execute
+      required:
+        - code
+
+  - name: matplotlib_renderer
+    type: function
+    schema:
+      type: object
+      properties:
+        plot_code:
+          type: string
+          description: Matplotlib plotting code
+      required:
+        - plot_code
+
+endpoints:
+  - url: https://api.example.com/data-analysis
+    priority: 10
+    models:
+      - gpt-4
+      - claude-3-opus
+
+config:
+  default_alpha: 0.05
+  supported_tests:
+    - t-test
+    - chi-square
+    - anova
+    - mann-whitney
+    - wilcoxon
+  visualization_libraries:
+    - matplotlib
+    - seaborn
+    - plotly
+  max_dataset_size: 1000000

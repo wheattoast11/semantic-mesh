@@ -1,0 +1,149 @@
+{
+  "name": "@terminals-tech/semantic-mesh",
+  "version": "0.1.0",
+  "description": "Production-ready temporal semantic hypergraph for multi-agent coordination with HNSW vector search, OpenTelemetry tracing, HITL workflows, and MCP protocol support",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "type": "module",
+  "bin": {
+    "mesh": "./bin/mesh.js",
+    "zero-server": "./bin/zero-server",
+    "zero": "./bin/zero"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
+    "dev": "tsc --watch",
+    "electron:dev": "electron electron/main.js",
+    "electron:icons": "node scripts/generate-icons.js",
+    "electron:build:mac": "npm run build && cd ui && npm run build && cd .. && npm run electron:icons && electron-builder --mac",
+    "electron:build:win": "bash scripts/build-windows-exe.sh",
+    "electron:build:win:x64": "BUILD_ARCH=x64 bash scripts/build-windows-exe.sh",
+    "electron:build:win:ia32": "BUILD_ARCH=ia32 bash scripts/build-windows-exe.sh",
+    "electron:build:linux": "npm run build && cd ui && npm run build && cd .. && npm run electron:icons && electron-builder --linux",
+    "electron:build:linux:appimage": "bash scripts/build-linux-appimage.sh",
+    "build:mac": "bash scripts/build-macos-dmg.sh",
+    "build:mac:arm64": "bash scripts/build-macos-dmg.sh --arch arm64",
+    "build:mac:x64": "bash scripts/build-macos-dmg.sh --arch x64",
+    "build:mac:universal": "bash scripts/build-macos-dmg.sh --arch universal",
+    "build:linux": "npm run electron:build:linux:appimage",
+    "prepublishOnly": "npm run build",
+    "security-audit": "npx tsx scripts/security-audit.ts",
+    "example:conversational-agent": "node examples/conversational-agent.js",
+    "example:tracing": "npx tsx examples/tracing-example.ts",
+    "example:zero-server": "npx tsx examples/zero-server.ts",
+    "example:unified-server": "npx tsx examples/unified-server-example.ts",
+    "example:zero-client": "npx tsx examples/zero-client-test.ts",
+    "test-granite": "npx tsx scripts/test-granite-compatibility.ts",
+    "benchmark-embeddings": "npx tsx scripts/benchmark-embeddings.ts",
+    "reembed-events": "npx tsx scripts/re-embed-events.ts",
+    "cli:init": "node bin/mesh.js init",
+    "cli:status": "node bin/mesh.js status",
+    "validate": "bash scripts/validate-build.sh",
+    "prepublish": "npm run validate",
+    "icon:generate": "npx tsx scripts/generate-icon.ts",
+    "icon:convert": "echo 'Install sharp or imagemagick for PNG conversion'",
+    "icon:package": "echo 'Install png2icons for .icns/.ico packaging'",
+    "anim:generate": "npx tsx scripts/generate-animation.ts",
+    "anim:convert": "echo 'Use ffmpeg to convert SVG frames to PNG'",
+    "anim:package": "echo 'Use ffmpeg to package frames into GIF/WebM'",
+    "sigil:terminal": "npx tsx src/ui/terminal-sigil.ts",
+    "example:hardware": "npx tsx examples/hardware-detection.ts",
+    "example:zero-routing": "npx tsx examples/zero-hardware-routing.ts",
+    "test:hardware": "npx tsx test-hardware.ts",
+    "marketplace:seed": "npx tsx marketplace/seed.ts",
+    "marketplace:server": "npx tsx marketplace/server.ts",
+    "marketplace:dev": "concurrently \"npm run marketplace:server\" \"cd ui && npm run dev\""
+  },
+  "keywords": [
+    "multi-agent",
+    "coordination",
+    "semantic",
+    "vector",
+    "pglite",
+    "llm",
+    "hnsw",
+    "opentelemetry",
+    "tracing",
+    "mcp",
+    "model-context-protocol",
+    "hitl",
+    "human-in-the-loop",
+    "pgvector",
+    "embeddings",
+    "agent-mesh"
+  ],
+  "author": "Terminals Technologies",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/terminals-tech/semantic-mesh.git"
+  },
+  "bugs": {
+    "url": "https://github.com/terminals-tech/semantic-mesh/issues"
+  },
+  "homepage": "https://github.com/terminals-tech/semantic-mesh#readme",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.2.0",
+    "@emnapi/runtime": "^1.6.0",
+    "@modelcontextprotocol/sdk": "^1.20.2",
+    "@opentelemetry/api": "^1.9.0",
+    "@opentelemetry/exporter-trace-otlp-http": "^0.52.0",
+    "@opentelemetry/instrumentation": "^0.52.0",
+    "@opentelemetry/sdk-trace-base": "^1.25.0",
+    "@opentelemetry/sdk-trace-node": "^1.25.0",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.5",
+    "@types/ws": "^8.18.1",
+    "boxen": "^7.1.1",
+    "chalk": "^5.3.0",
+    "cli-progress": "^3.12.0",
+    "commander": "^11.1.0",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "gradient-string": "^2.0.2",
+    "inquirer": "^9.2.23",
+    "ora": "^8.0.1",
+    "prom-client": "^15.1.3",
+    "systeminformation": "^5.27.11",
+    "uuid": "^9.0.1",
+    "ws": "^8.18.3",
+    "yaml": "^2.8.1",
+    "zod": "^3.25.76"
+  },
+  "optionalDependencies": {
+    "@huggingface/transformers": "^3.0.0"
+  },
+  "devDependencies": {
+    "@electron/notarize": "^3.1.1",
+    "@types/cli-progress": "^3.11.5",
+    "@types/gradient-string": "^1.1.5",
+    "@types/inquirer": "^9.0.7",
+    "@types/jest": "^29.5.11",
+    "@types/node": "^20.11.0",
+    "@types/uuid": "^9.0.7",
+    "electron": "^39.0.0",
+    "electron-builder": "^26.0.12",
+    "electron-log": "^5.0.0",
+    "electron-updater": "^6.1.7",
+    "jest": "^29.7.0",
+    "jimp": "^1.6.0",
+    "ts-jest": "^29.1.0",
+    "typescript": "^5.9.3"
+  },
+  "peerDependencies": {
+    "@anthropic-ai/sdk": "^0.17.0",
+    "openai": "^4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@anthropic-ai/sdk": {
+      "optional": true
+    },
+    "openai": {
+      "optional": true
+    }
+  }
+}

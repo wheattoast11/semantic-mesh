@@ -1,0 +1,42 @@
+---
+description: Alerts about system convergence issues
+schema:
+  alert_type:
+    type: string
+    required: true
+    description: Type of convergence issue
+  severity:
+    type: string
+    required: true
+    description: low, medium, high, critical
+  metrics:
+    type: object
+    required: true
+    description: Current system metrics
+  threshold_violations:
+    type: array
+    required: false
+    description: List of violated thresholds
+---
+CONVERGENCE ALERT: {{alert_type}}
+Severity: {{severity}}
+
+Current System Metrics:
+- Unclaimed Tasks: {{metrics.unclaimed_tasks}}
+- In Progress: {{metrics.in_progress_tasks}}
+- Failed Tasks: {{metrics.failed_tasks}}
+- Active Agents: {{metrics.active_agents}}
+- Avg Completion Time: {{metrics.avg_completion_time}}s
+
+{{#if threshold_violations}}
+Threshold Violations:
+{{#each threshold_violations}}
+- {{this.metric}}: {{this.current}} (threshold: {{this.threshold}})
+{{/each}}
+{{/if}}
+
+Recommended Actions:
+1. Review agent workload distribution
+2. Check for stuck or failed tasks
+3. Consider scaling agent capacity
+4. Investigate performance bottlenecks

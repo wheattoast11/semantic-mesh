@@ -1,0 +1,122 @@
+# Dependencies
+node_modules/
+.npm/
+.yarn/
+.pnp.*
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+pnpm-debug.log*
+
+# Lock files (package-lock.json ignored as we use bun.lock)
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+# Note: bun.lock is tracked for reproducible builds
+
+# Build outputs
+dist/
+dist-electron/
+build/
+out/
+*.tsbuildinfo
+*.js.map
+*.d.ts.map
+
+# Testing
+coverage/
+.nyc_output/
+*.lcov
+__snapshots__/
+*.spec.js.snap
+.jest-cache/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.env
+!.env.example
+
+# IDE & Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+.vscode-test/
+*.sublime-workspace
+*.sublime-project
+
+# PGlite & Databases
+:memory:/
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs
+logs/
+*.log
+*.pid
+*.seed
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.bak
+.cache/
+.eslintcache
+
+# OS Files
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+.directory
+.Trash-*
+
+# Electron
+electron/dist/
+electron/build/
+ui/dist/
+
+# Build artifacts (platform-specific)
+*.dmg
+*.pkg
+*.app
+*.exe
+*.msi
+*.appx
+*.AppImage
+*.deb
+*.rpm
+*.tar.gz
+*.zip
+release/
+
+# Marketplace (custom directory)
+marketplace/
+
+# Debug & Development
+.claude/

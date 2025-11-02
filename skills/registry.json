@@ -1,0 +1,114 @@
+{
+  "skills": [
+    {
+      "id": "code-review-expert",
+      "name": "Code Review Expert",
+      "version": "1.0.0",
+      "author": "Terminals Team",
+      "path": "examples/code-reviewer.skill.yaml",
+      "capabilities": [
+        "code_review",
+        "security_audit",
+        "performance_analysis"
+      ],
+      "tags": [
+        "code-quality",
+        "security",
+        "performance",
+        "best-practices"
+      ],
+      "description": "Expert code reviewer with security and performance focus"
+    },
+    {
+      "id": "documentation-writer",
+      "name": "Documentation Writer",
+      "version": "1.0.0",
+      "author": "Terminals Team",
+      "path": "examples/documentation-writer.skill.json",
+      "capabilities": [
+        "documentation",
+        "technical_writing",
+        "api_documentation"
+      ],
+      "tags": [
+        "documentation",
+        "technical-writing",
+        "api-docs"
+      ],
+      "description": "Technical documentation writer specializing in API docs and guides"
+    },
+    {
+      "id": "data-analyst",
+      "name": "Data Analyst",
+      "version": "1.0.0",
+      "author": "Terminals Team",
+      "path": "examples/data-analyst.skill.yaml",
+      "capabilities": [
+        "data_analysis",
+        "visualization",
+        "statistical_analysis"
+      ],
+      "tags": [
+        "data-analysis",
+        "statistics",
+        "visualization",
+        "sql"
+      ],
+      "description": "Data analysis expert with SQL and visualization capabilities"
+    },
+    {
+      "id": "lmstudio-orchestrator",
+      "name": "LMStudio Orchestrator",
+      "version": "1.0.0",
+      "author": "Community",
+      "path": "community/lmstudio-orchestrator.skill.yaml",
+      "capabilities": [
+        "multi_agent_orchestration",
+        "constraint_validation",
+        "semantic_navigation",
+        "resource_optimization",
+        "model_discovery",
+        "agent_composition",
+        "execution_strategies"
+      ],
+      "tags": [
+        "multi-agent",
+        "orchestration",
+        "lmstudio",
+        "local-llm",
+        "constraint-validation",
+        "semantic-navigation",
+        "resource-optimization"
+      ],
+      "description": "Deterministic multi-agent orchestration system for LMStudio enabling constraint-driven agent composition, semantic field navigation, and thermodynamic resource allocation",
+      "dependencies": [
+        "LMStudio running locally (default: http://localhost:1234)",
+        "At least one model loaded in LMStudio",
+        "For optimal use: Multiple models of varying sizes"
+      ],
+      "strategies": [
+        "parallel",
+        "sequential",
+        "pipeline",
+        "consensus",
+        "hierarchical",
+        "thermodynamic",
+        "semantic",
+        "combinatorial"
+      ],
+      "agent_roles": [
+        "researcher",
+        "analyst",
+        "critic",
+        "synthesizer",
+        "architect",
+        "coder"
+      ]
+    }
+  ],
+  "metadata": {
+    "updated_at": "2025-11-01T09:30:00Z",
+    "version": "1.0.0",
+    "total_skills": 4
+  }
+}

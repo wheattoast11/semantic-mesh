@@ -1,0 +1,631 @@
+#!/usr/bin/env node
+
+/**
+ * Zero Server - Production-ready daemon for semantic mesh MCP server
+ *
+ * Provides:
+ * - Daemon mode with PID file management
+ * - Structured logging with rotation
+ * - Graceful shutdown handling
+ * - Health monitoring
+ * - Process lifecycle management
+ */
+
+import { parseArgs } from 'node:util';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+import { existsSync, mkdirSync, readFileSync, writeFileSync, unlinkSync } from 'node:fs';
+import { homedir } from 'node:os';
+import { spawn } from 'node:child_process';
+
+// Get package version
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
+const packageJson = JSON.parse(
+  readFileSync(join(__dirname, '../package.json'), 'utf-8')
+);
+
+// Configuration
+const CONFIG = {
+  VERSION: packageJson.version || '0.1.0',
+  DEFAULT_PORT: '7331',
+  DEFAULT_LOG_LEVEL: 'info',
+  HOME_DIR: join(homedir(), '.zero'),
+  PID_FILE: join(homedir(), '.zero', 'server.pid'),
+  LOG_FILE: join(homedir(), '.zero', 'logs', 'server.log'),
+  MAX_LOG_SIZE: 10 * 1024 * 1024, // 10MB
+};
+
+/**
+ * Parse command-line arguments
+ */
+function parseArguments() {
+  try {
+    const { values, positionals } = parseArgs({
+      options: {
+        port: {
+          type: 'string',
+          default: CONFIG.DEFAULT_PORT,
+          short: 'p'
+        },
+        'data-dir': {
+          type: 'string',
+          short: 'd'
+        },
+        'log-level': {
+          type: 'string',
+          default: CONFIG.DEFAULT_LOG_LEVEL,
+          short: 'l'
+        },
+        daemon: {
+          type: 'boolean',
+          default: false
+        },
+        help: {
+          type: 'boolean',
+          short: 'h'
+        },
+        version: {
+          type: 'boolean',
+          short: 'v'
+        },
+        status: {
+          type: 'boolean',
+          short: 's'
+        },
+        stop: {
+          type: 'boolean'
+        },
+      },
+      allowPositionals: true,
+    });
+
+    return { values, positionals };
+  } catch (error) {
+    console.error(`Error parsing arguments: ${error.message}`);
+    process.exit(1);
+  }
+}
+
+/**
+ * Show help message
+ */
+function showHelp() {
+  console.log(`
+Zero Server - Semantic Mesh MCP Server v${CONFIG.VERSION}
+
+USAGE:
+  zero-server [OPTIONS]
+
+OPTIONS:
+  -p, --port <port>         Server port (default: ${CONFIG.DEFAULT_PORT})
+  -d, --data-dir <path>     Data directory for storage
+  -l, --log-level <level>   Log level: debug|info|warn|error (default: info)
+      --daemon              Run as background daemon
+      --status              Show server status
+      --stop                Stop running daemon
+  -h, --help                Show this help message
+  -v, --version             Show version
+
+EXAMPLES:
+  # Start server interactively
+  zero-server --port 7331
+
+  # Start as daemon
+  zero-server --daemon --port 7331
+
+  # Check status
+  zero-server --status
+
+  # Stop daemon
+  zero-server --stop
+
+DAEMON MODE:
+  When running as daemon:
+  - PID file: ${CONFIG.PID_FILE}
+  - Log file: ${CONFIG.LOG_FILE}
+  - Graceful shutdown on SIGTERM/SIGINT
+
+LOG LEVELS:
+  debug - Verbose debug information
+  info  - General information (default)
+  warn  - Warnings and potential issues
+  error - Errors only
+
+For more information, visit: https://github.com/terminals-tech/semantic-mesh
+`);
+}
+
+/**
+ * Show version
+ */
+function showVersion() {
+  console.log(`Zero Server v${CONFIG.VERSION}`);
+}
+
+/**
+ * Setup directories
+ */
+function setupDirectories() {
+  const dirs = [
+    CONFIG.HOME_DIR,
+    join(CONFIG.HOME_DIR, 'logs'),
+    join(CONFIG.HOME_DIR, 'data'),
+  ];
+
+  for (const dir of dirs) {
+    if (!existsSync(dir)) {
+      mkdirSync(dir, { recursive: true });
+    }
+  }
+}
+
+/**
+ * Structured logger
+ */
+class Logger {
+  constructor(logLevel = 'info', logFile = null) {
+    this.logLevel = logLevel;
+    this.logFile = logFile;
+    this.levels = { debug: 0, info: 1, warn: 2, error: 3 };
+  }
+
+  log(level, message, meta = {}) {
+    if (this.levels[level] < this.levels[this.logLevel]) {
+      return;
+    }
+
+    const timestamp = new Date().toISOString();
+    const logEntry = JSON.stringify({
+      timestamp,
+      level,
+      message,
+      ...meta,
+    });
+
+    const metaStr = Object.keys(meta).length > 0 ? ` ${JSON.stringify(meta, null, 2)}` : '';
+    const formattedOutput = `[${timestamp}] ${level.toUpperCase()}: ${message}${metaStr}`;
+
+    if (this.logFile) {
+      // Append to file
+      try {
+        // Check file size and rotate if needed
+        if (existsSync(this.logFile)) {
+          const stats = require('fs').statSync(this.logFile);
+          if (stats.size > CONFIG.MAX_LOG_SIZE) {
+            this.rotateLog();
+          }
+        }
+
+        require('fs').appendFileSync(this.logFile, logEntry + '\n');
+      } catch (error) {
+        console.error(`Failed to write log: ${error.message}`);
+      }
+    } else {
+      // Console output with formatting
+      const colors = {
+        debug: '\x1b[36m',
+        info: '\x1b[32m',
+        warn: '\x1b[33m',
+        error: '\x1b[31m',
+      };
+      const reset = '\x1b[0m';
+      console.log(`${colors[level]}${formattedOutput}${reset}`);
+    }
+  }
+
+  rotateLog() {
+    const timestamp = new Date().toISOString().replace(/:/g, '-');
+    const archivePath = `${this.logFile}.${timestamp}`;
+
+    try {
+      require('fs').renameSync(this.logFile, archivePath);
+      this.log('info', `Log rotated to ${archivePath}`);
+    } catch (error) {
+      console.error(`Failed to rotate log: ${error.message}`);
+    }
+  }
+
+  debug(message, meta) { this.log('debug', message, meta); }
+  info(message, meta) { this.log('info', message, meta); }
+  warn(message, meta) { this.log('warn', message, meta); }
+  error(message, meta) { this.log('error', message, meta); }
+}
+
+/**
+ * Check if server is running
+ */
+function isServerRunning() {
+  if (!existsSync(CONFIG.PID_FILE)) {
+    return { running: false };
+  }
+
+  try {
+    const pid = parseInt(readFileSync(CONFIG.PID_FILE, 'utf-8').trim());
+
+    // Check if process exists
+    try {
+      process.kill(pid, 0); // Signal 0 checks if process exists
+      return { running: true, pid };
+    } catch (error) {
+      // Process doesn't exist, clean up stale PID file
+      unlinkSync(CONFIG.PID_FILE);
+      return { running: false, stale: true };
+    }
+  } catch (error) {
+    return { running: false, error: error.message };
+  }
+}
+
+/**
+ * Show server status
+ */
+function showStatus() {
+  const status = isServerRunning();
+
+  if (status.running) {
+    console.log(`Zero Server is running (PID: ${status.pid})`);
+    console.log(`Log file: ${CONFIG.LOG_FILE}`);
+    console.log(`PID file: ${CONFIG.PID_FILE}`);
+    process.exit(0);
+  } else if (status.stale) {
+    console.log('Zero Server is not running (stale PID file removed)');
+    process.exit(1);
+  } else {
+    console.log('Zero Server is not running');
+    process.exit(1);
+  }
+}
+
+/**
+ * Stop daemon server
+ */
+function stopDaemon() {
+  const status = isServerRunning();
+
+  if (!status.running) {
+    console.log('Zero Server is not running');
+    process.exit(1);
+  }
+
+  console.log(`Stopping Zero Server (PID: ${status.pid})...`);
+
+  try {
+    process.kill(status.pid, 'SIGTERM');
+
+    // Wait for process to exit
+    let attempts = 0;
+    const maxAttempts = 30; // 3 seconds
+
+    const checkInterval = setInterval(() => {
+      attempts++;
+
+      try {
+        process.kill(status.pid, 0);
+      } catch (error) {
+        // Process exited
+        clearInterval(checkInterval);
+        console.log('Zero Server stopped successfully');
+        process.exit(0);
+      }
+
+      if (attempts >= maxAttempts) {
+        clearInterval(checkInterval);
+        console.warn('Server did not stop gracefully, sending SIGKILL...');
+        try {
+          process.kill(status.pid, 'SIGKILL');
+          console.log('Zero Server force killed');
+          process.exit(0);
+        } catch (error) {
+          console.error('Failed to kill server');
+          process.exit(1);
+        }
+      }
+    }, 100);
+  } catch (error) {
+    console.error(`Failed to stop server: ${error.message}`);
+    process.exit(1);
+  }
+}
+
+/**
+ * Write PID file
+ */
+function writePidFile(pid) {
+  try {
+    writeFileSync(CONFIG.PID_FILE, String(pid));
+  } catch (error) {
+    console.error(`Failed to write PID file: ${error.message}`);
+    process.exit(1);
+  }
+}
+
+/**
+ * Remove PID file
+ */
+function removePidFile() {
+  try {
+    if (existsSync(CONFIG.PID_FILE)) {
+      unlinkSync(CONFIG.PID_FILE);
+    }
+  } catch (error) {
+    console.error(`Failed to remove PID file: ${error.message}`);
+  }
+}
+
+/**
+ * Daemonize the process
+ */
+function daemonize(args) {
+  // Check if already running
+  const status = isServerRunning();
+  if (status.running) {
+    console.error(`Zero Server is already running (PID: ${status.pid})`);
+    process.exit(1);
+  }
+
+  console.log('Starting Zero Server as daemon...');
+
+  // Prepare spawn arguments
+  const spawnArgs = [
+    '--port', args.port || CONFIG.DEFAULT_PORT,
+    '--log-level', args['log-level'] || CONFIG.DEFAULT_LOG_LEVEL,
+  ];
+
+  if (args['data-dir']) {
+    spawnArgs.push('--data-dir', args['data-dir']);
+  }
+
+  // Spawn detached process
+  const child = spawn(process.argv[0], [process.argv[1], ...spawnArgs], {
+    detached: true,
+    stdio: 'ignore',
+  });
+
+  child.unref();
+
+  // Write PID file
+  writePidFile(child.pid);
+
+  console.log(`Zero Server started (PID: ${child.pid})`);
+  console.log(`Log file: ${CONFIG.LOG_FILE}`);
+  console.log(`Run 'zero-server --status' to check status`);
+  console.log(`Run 'zero-server --stop' to stop the server`);
+
+  process.exit(0);
+}
+
+/**
+ * Start server (non-daemon mode)
+ */
+async function startServer(args) {
+  const logger = new Logger(args['log-level'], args.daemon ? CONFIG.LOG_FILE : null);
+
+  logger.info('Initializing Zero Server', {
+    version: CONFIG.VERSION,
+    port: args.port,
+    dataDir: args['data-dir'] || 'memory',
+    logLevel: args['log-level'],
+  });
+
+  try {
+    // Dynamic import to load after daemon fork
+    const { MeshBuilder } = await import('../dist/core/builder.js');
+    const { ZeroServer } = await import('../dist/zero/server.js');
+    const { MeshSemanticField } = await import('../dist/zero/mesh-semantic-field.js');
+    const { ModelRouter } = await import('../dist/llm/model-router.js');
+    const { AgentSupervisor } = await import('../dist/runtime/agent-supervisor.js');
+    const { DEFAULT_STRATEGIES } = await import('../dist/runtime/types.js');
+
+    logger.info('Building semantic mesh...');
+
+    // Build mesh
+    const builder = new MeshBuilder();
+
+    if (args['data-dir']) {
+      builder.storage('pglite', { dataDir: args['data-dir'] });
+    } else {
+      builder.storage('memory');
+    }
+
+    builder.embeddings('local');
+
+    const mesh = await builder.build();
+
+    logger.info('Semantic mesh initialized successfully');
+
+    // Initialize agent supervisor
+    logger.info('Initializing agent supervisor...');
+    const supervisor = new AgentSupervisor();
+
+    // Detect hardware capabilities
+    logger.info('Detecting hardware capabilities...');
+    const { HardwareDetector } = await import('../dist/hardware/detector.js');
+    const detector = new HardwareDetector();
+    const hardware = await detector.detect();
+
+    logger.info('Hardware detected', {
+      platform: hardware.platform,
+      cpu: `${hardware.cpu.vendor} ${hardware.cpu.model} (${hardware.cpu.cores} cores)`,
+      gpu: hardware.gpu ? `${hardware.gpu.vendor} ${hardware.gpu.model} (${hardware.gpu.vram}GB)` : 'None',
+      memory: `${hardware.memory.total}GB total (${hardware.memory.isUnified ? 'unified' : 'discrete'})`,
+      compute: hardware.gpu?.compute || 'none',
+    });
+
+    // Create semantic field
+    logger.info('Creating semantic field...');
+    const embeddings = await mesh.getEmbeddings();
+    const field = new MeshSemanticField(mesh, embeddings, {
+      aperture: 0.3,
+      depth: 3,
+    });
+
+    // Spawn model router under supervision
+    logger.info('Spawning supervised model router...');
+    const routerRef = await supervisor.spawn({
+      name: 'model-router',
+      type: 'ModelRouter',
+      factory: () => {
+        const router = new ModelRouter({
+          hardware,
+          lmstudioURL: process.env.LMSTUDIO_URL || 'http://192.168.86.44:1234',
+          autoDiscover: true,
+          discoveryInterval: 60000,
+        });
+        return router;
+      },
+      strategy: DEFAULT_STRATEGIES.ModelRouter,
+      onInit: async (router) => {
+        try {
+          await router.initialize();
+          const stats = router.getStats();
+          logger.info('Model router initialized', {
+            models: stats.availableModels,
+            endpoints: stats.endpoints?.length || 0,
+            hardware: stats.hardware ? `${stats.hardware.platform} (${stats.hardware.compute})` : 'none',
+          });
+        } catch (error) {
+          logger.warn('Model discovery failed, router may have limited functionality', {
+            error: error.message,
+          });
+        }
+      },
+      healthCheck: async (router) => {
+        // Use ModelRouter's built-in healthCheck() method
+        if (!router) return false;
+        try {
+          return await router.healthCheck();
+        } catch {
+          return false;
+        }
+      },
+    });
+
+    const router = routerRef.instance;
+
+    // Storage factory for rooms
+    const storageFactory = (roomId) => {
+      // Return PGlite storage for room
+      return mesh.getStorage();
+    };
+
+    // Start Zero Server
+    logger.info('Starting Zero Server...', { port: args.port });
+
+    const server = new ZeroServer(
+      mesh,
+      field,
+      embeddings,
+      storageFactory,
+      { port: parseInt(args.port || CONFIG.DEFAULT_PORT) },
+      router
+    );
+
+    await server.start();
+
+    logger.info('Zero Server started successfully', {
+      port: args.port,
+      protocols: 'WebSocket + HTTP (OpenAI-compatible)',
+    });
+
+    // Note: HTTP routes (including /health/supervisor) are already set up
+    // in the ZeroServer constructor via createHTTPRoutes()
+
+    // Setup graceful shutdown
+    const shutdown = async (signal) => {
+      logger.info(`Received ${signal}, shutting down gracefully...`);
+
+      try {
+        // Shutdown supervisor first (stops all supervised agents)
+        logger.info('Shutting down agent supervisor...');
+        await supervisor.shutdown();
+
+        await server.stop();
+        await mesh.close();
+        removePidFile();
+        logger.info('Shutdown complete');
+        process.exit(0);
+      } catch (error) {
+        logger.error('Error during shutdown', { error: error.message });
+        process.exit(1);
+      }
+    };
+
+    process.on('SIGTERM', () => shutdown('SIGTERM'));
+    process.on('SIGINT', () => shutdown('SIGINT'));
+
+    // Write PID file if not in daemon mode (daemon mode writes before fork)
+    if (!args.daemon) {
+      writePidFile(process.pid);
+    }
+
+    logger.info('Zero Server ready', { pid: process.pid });
+
+    // Handle uncaught exceptions
+    process.on('uncaughtException', (error) => {
+      logger.error('Uncaught exception', { error: error.message, stack: error.stack });
+      shutdown('uncaughtException');
+    });
+
+    process.on('unhandledRejection', (reason) => {
+      logger.error('Unhandled rejection', { reason: String(reason) });
+    });
+
+  } catch (error) {
+    logger.error('Fatal error during startup', {
+      error: error.message,
+      stack: error.stack
+    });
+    removePidFile();
+    process.exit(1);
+  }
+}
+
+/**
+ * Main entry point
+ */
+async function main() {
+  const { values: args } = parseArguments();
+
+  // Handle --help
+  if (args.help) {
+    showHelp();
+    process.exit(0);
+  }
+
+  // Handle --version
+  if (args.version) {
+    showVersion();
+    process.exit(0);
+  }
+
+  // Setup required directories
+  setupDirectories();
+
+  // Handle --status
+  if (args.status) {
+    showStatus();
+    return;
+  }
+
+  // Handle --stop
+  if (args.stop) {
+    stopDaemon();
+    return;
+  }
+
+  // Handle --daemon
+  if (args.daemon) {
+    daemonize(args);
+    return;
+  }
+
+  // Start server (non-daemon mode)
+  await startServer(args);
+}
+
+// Run main
+main().catch((error) => {
+  console.error('Fatal error:', error.message);
+  process.exit(1);
+});

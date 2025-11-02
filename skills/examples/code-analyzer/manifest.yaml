@@ -1,0 +1,24 @@
+id: code-analyzer
+name: Code Analyzer
+version: 1.0.0
+author: Semantic Mesh Team
+description: Analyzes code files for complexity, patterns, and potential issues
+type: executable
+entry: analyzer.ts
+sandbox: isolated
+capabilities:
+  - code_analysis
+  - pattern_detection
+  - complexity_metrics
+
+permissions:
+  filesystem: [read]
+
+config:
+  maxFileSize: 1048576  # 1MB
+  supportedExtensions:
+    - .js
+    - .ts
+    - .py
+    - .go
+    - .rs
